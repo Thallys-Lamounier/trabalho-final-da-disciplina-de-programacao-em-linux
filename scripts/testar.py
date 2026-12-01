@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import platform
+import shutil
 import socket
 import subprocess
 import sys
@@ -105,7 +106,9 @@ def main():
 
     owns_project = False
     try:
-        report["commit"] = run(["git", "rev-parse", "HEAD"])
+        report["commit"] = os.getenv("GITHUB_SHA") or (
+            run(["git", "rev-parse", "HEAD"], allow_failure=True) if shutil.which("git") else ""
+        ) or "copia-sem-git"
         report["docker_version"] = run(["docker", "--version"])
         report["compose_version"] = run(["docker", "compose", "version"])
         report["docker_server"] = run(["docker", "info", "--format", "{{.ServerVersion}} / {{.OperatingSystem}} / {{.Architecture}}"])
