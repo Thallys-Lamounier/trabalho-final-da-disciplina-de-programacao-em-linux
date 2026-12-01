@@ -1,0 +1,499 @@
+$ docker --version
+Docker version 28.0.4, build b8034c0
+$ docker compose version
+Docker Compose version v2.38.2
+$ docker info --format {{.ServerVersion}} / {{.OperatingSystem}} / {{.Architecture}}
+28.0.4 / Ubuntu 24.04.5 LTS / x86_64
+$ docker run --rm hello-world
+
+Hello from Docker!
+This message shows that your installation appears to be working correctly.
+
+To generate this message, Docker took the following steps:
+ 1. The Docker client contacted the Docker daemon.
+ 2. The Docker daemon pulled the "hello-world" image from the Docker Hub.
+    (amd64)
+ 3. The Docker daemon created a new container from that image which runs the
+    executable that produces the output you are currently reading.
+ 4. The Docker daemon streamed that output to the Docker client, which sent it
+    to your terminal.
+
+To try something more ambitious, you can run an Ubuntu container with:
+ $ docker run -it ubuntu bash
+
+Share images, automate workflows, and more with a free Docker ID:
+ https://hub.docker.com/
+
+For more examples and ideas, visit:
+ https://docs.docker.com/get-started/
+Unable to find image 'hello-world:latest' locally
+latest: Pulling from library/hello-world
+4f55086f7dd0: Pulling fs layer
+4f55086f7dd0: Download complete
+4f55086f7dd0: Pull complete
+Digest: sha256:1e4c05b897a751332ce85c7e9449da2d93514ea2dea6dbb0e2753c9e949b2bfa
+Status: Downloaded newer image for hello-world:latest
+$ docker compose -p pl-teste-1a04c6e9b4c1 -f /home/runner/work/trabalho-final-da-disciplina-de-programacao-em-linux/trabalho-final-da-disciplina-de-programacao-em-linux/docker-compose.yml config --quiet
+
+$ docker compose -p pl-teste-1a04c6e9b4c1 -f /home/runner/work/trabalho-final-da-disciplina-de-programacao-em-linux/trabalho-final-da-disciplina-de-programacao-em-linux/docker-compose.yml ps -a -q
+
+PASS | Projeto de teste começa sem containers | ''
+$ docker compose -p pl-teste-1a04c6e9b4c1 -f /home/runner/work/trabalho-final-da-disciplina-de-programacao-em-linux/trabalho-final-da-disciplina-de-programacao-em-linux/docker-compose.yml up -d --build --wait --wait-timeout 120
+#1 [internal] load local bake definitions
+#1 reading from stdin 554B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 861B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.13-slim-bookworm@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3
+#3 ...
+
+#4 [auth] library/python:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.13-slim-bookworm@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3
+#3 DONE 0.8s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 111B done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 9.94kB done
+#6 DONE 0.0s
+
+#7 [1/5] FROM docker.io/library/python:3.13-slim-bookworm@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3
+#7 resolve docker.io/library/python:3.13-slim-bookworm@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3 done
+#7 sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3 6.55kB / 6.55kB done
+#7 sha256:1284ed9f6807edb3fb05db99bce501971395b964ea445bc6d19d4eb5712ffeb6 1.75kB / 1.75kB done
+#7 sha256:fc433adf148d2ac0f7880a71d2b0e6a3dcbe8789ffe2f357012577277cad6a64 5.68kB / 5.68kB done
+#7 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 0B / 28.25MB 0.1s
+#7 sha256:7fcbe89daf3349bb70a9e2cd8b1c310bf9a70ce67a8c041b2f7adef819ba68a8 0B / 3.34MB 0.1s
+#7 sha256:ec575e739f90cae763d9aeb6467ce6e6b31c4387a029dfbb654e4994efcedfb1 0B / 12.61MB 0.1s
+#7 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 28.25MB / 28.25MB 0.2s
+#7 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 28.25MB / 28.25MB 0.2s done
+#7 sha256:7fcbe89daf3349bb70a9e2cd8b1c310bf9a70ce67a8c041b2f7adef819ba68a8 3.34MB / 3.34MB 0.2s done
+#7 sha256:ec575e739f90cae763d9aeb6467ce6e6b31c4387a029dfbb654e4994efcedfb1 12.61MB / 12.61MB 0.3s done
+#7 extracting sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 0.1s
+#7 sha256:8b82bf5a48c9ab96df55f5902a30d94e01930c54489652440b0402a2a88d7181 248B / 248B 0.3s done
+#7 extracting sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 0.6s done
+#7 extracting sha256:7fcbe89daf3349bb70a9e2cd8b1c310bf9a70ce67a8c041b2f7adef819ba68a8 0.1s done
+#7 extracting sha256:ec575e739f90cae763d9aeb6467ce6e6b31c4387a029dfbb654e4994efcedfb1 0.1s
+#7 extracting sha256:ec575e739f90cae763d9aeb6467ce6e6b31c4387a029dfbb654e4994efcedfb1 0.3s done
+#7 extracting sha256:8b82bf5a48c9ab96df55f5902a30d94e01930c54489652440b0402a2a88d7181 done
+#7 DONE 1.2s
+
+#8 [2/5] WORKDIR /app
+#8 DONE 0.7s
+
+#9 [3/5] COPY requirements.txt .
+#9 DONE 0.0s
+
+#10 [4/5] RUN pip install --no-cache-dir -r requirements.txt     && useradd --system --uid 10001 --no-create-home appuser
+#10 1.174 Collecting Flask==3.1.3 (from -r requirements.txt (line 2))
+#10 1.248   Downloading flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+#10 1.282 Collecting redis==8.2.0 (from -r requirements.txt (line 3))
+#10 1.294   Downloading redis-8.2.0-py3-none-any.whl.metadata (18 kB)
+#10 1.321 Collecting gunicorn==27.0.1 (from -r requirements.txt (line 4))
+#10 1.333   Downloading gunicorn-27.0.1-py3-none-any.whl.metadata (5.6 kB)
+#10 1.349 Collecting blinker==1.9.0 (from -r requirements.txt (line 5))
+#10 1.361   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+#10 1.379 Collecting click==8.5.1 (from -r requirements.txt (line 6))
+#10 1.391   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#10 1.406 Collecting itsdangerous==2.2.0 (from -r requirements.txt (line 7))
+#10 1.420   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+#10 1.436 Collecting Jinja2==3.1.6 (from -r requirements.txt (line 8))
+#10 1.448   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#10 1.498 Collecting MarkupSafe==3.0.4 (from -r requirements.txt (line 9))
+#10 1.511   Downloading markupsafe-3.0.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+#10 1.531 Collecting Werkzeug==3.1.9 (from -r requirements.txt (line 10))
+#10 1.542   Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+#10 1.560 Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+#10 1.590 Downloading redis-8.2.0-py3-none-any.whl (732 kB)
+#10 1.613    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 732.9/732.9 kB 44.9 MB/s  0:00:00
+#10 1.625 Downloading gunicorn-27.0.1-py3-none-any.whl (263 kB)
+#10 1.638 Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+#10 1.650 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#10 1.662 Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+#10 1.675 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#10 1.687 Downloading markupsafe-3.0.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (23 kB)
+#10 1.699 Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+#10 1.768 Installing collected packages: redis, MarkupSafe, itsdangerous, gunicorn, click, blinker, Werkzeug, Jinja2, Flask
+#10 2.500 
+#10 2.502 Successfully installed Flask-3.1.3 Jinja2-3.1.6 MarkupSafe-3.0.4 Werkzeug-3.1.9 blinker-1.9.0 click-8.5.1 gunicorn-27.0.1 itsdangerous-2.2.0 redis-8.2.0
+#10 2.502 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#10 2.503 
+#10 2.503 [notice] A new release of pip is available: 26.2.2 -> 26.3
+#10 2.503 [notice] To update, run: pip install --upgrade pip
+#10 2.569 useradd warning: appuser's uid 10001 is greater than SYS_UID_MAX 999
+#10 DONE 2.6s
+
+#11 [5/5] COPY --chown=appuser:appuser api/ ./
+#11 DONE 0.0s
+
+#12 exporting to image
+#12 exporting layers 0.1s done
+#12 writing image sha256:cb70a25bece5b1bcca1f505e929917ef6a66a7754261c347ef50a0e7b36b0d46 done
+#12 naming to docker.io/library/pl-teste-1a04c6e9b4c1-api done
+#12 DONE 0.1s
+
+#13 resolving provenance for metadata file
+#13 DONE 0.0s
+ redis Pulling 
+ 74c614fb2c68 Pulling fs layer 
+ f68e0ea8556a Pulling fs layer 
+ d64e3b7194b8 Pulling fs layer 
+ 1165e7f2c782 Pulling fs layer 
+ 723fdea02639 Pulling fs layer 
+ 4f4fb700ef54 Pulling fs layer 
+ 7089b9810dce Pulling fs layer 
+ 1165e7f2c782 Waiting 
+ 723fdea02639 Waiting 
+ 4f4fb700ef54 Waiting 
+ 7089b9810dce Waiting 
+ f68e0ea8556a Downloading [==================================================>]     950B/950B
+ f68e0ea8556a Verifying Checksum 
+ f68e0ea8556a Download complete 
+ d64e3b7194b8 Downloading [>                                                  ]    3.5kB/201kB
+ 74c614fb2c68 Downloading [>                                                  ]  48.55kB/3.853MB
+ d64e3b7194b8 Downloading [==================================================>]    201kB/201kB
+ d64e3b7194b8 Verifying Checksum 
+ d64e3b7194b8 Download complete 
+ 74c614fb2c68 Verifying Checksum 
+ 74c614fb2c68 Download complete 
+ 74c614fb2c68 Extracting [>                                                  ]  65.54kB/3.853MB
+ 74c614fb2c68 Extracting [==================================================>]  3.853MB/3.853MB
+ 74c614fb2c68 Extracting [==================================================>]  3.853MB/3.853MB
+ 74c614fb2c68 Pull complete 
+ f68e0ea8556a Extracting [==================================================>]     950B/950B
+ f68e0ea8556a Extracting [==================================================>]     950B/950B
+ f68e0ea8556a Pull complete 
+ d64e3b7194b8 Extracting [========>                                          ]  32.77kB/201kB
+ d64e3b7194b8 Extracting [==================================================>]    201kB/201kB
+ d64e3b7194b8 Pull complete 
+ 723fdea02639 Downloading [==================================================>]      99B/99B
+ 723fdea02639 Verifying Checksum 
+ 723fdea02639 Download complete 
+ 1165e7f2c782 Downloading [>                                                  ]  392.6kB/38.9MB
+ 4f4fb700ef54 Downloading [==================================================>]      32B/32B
+ 4f4fb700ef54 Download complete 
+ 1165e7f2c782 Verifying Checksum 
+ 1165e7f2c782 Download complete 
+ 1165e7f2c782 Extracting [>                                                  ]  393.2kB/38.9MB
+ 7089b9810dce Downloading [==================================================>]  2.182kB/2.182kB
+ 7089b9810dce Verifying Checksum 
+ 7089b9810dce Download complete 
+ 1165e7f2c782 Extracting [===========>                                       ]  9.044MB/38.9MB
+ 1165e7f2c782 Extracting [=======================>                           ]  18.48MB/38.9MB
+ 1165e7f2c782 Extracting [===================================>               ]  27.92MB/38.9MB
+ 1165e7f2c782 Extracting [===============================================>   ]  36.57MB/38.9MB
+ 1165e7f2c782 Extracting [==================================================>]   38.9MB/38.9MB
+ 1165e7f2c782 Pull complete 
+ 723fdea02639 Extracting [==================================================>]      99B/99B
+ 723fdea02639 Extracting [==================================================>]      99B/99B
+ 723fdea02639 Pull complete 
+ 4f4fb700ef54 Extracting [==================================================>]      32B/32B
+ 4f4fb700ef54 Extracting [==================================================>]      32B/32B
+ 4f4fb700ef54 Pull complete 
+ 7089b9810dce Extracting [==================================================>]  2.182kB/2.182kB
+ 7089b9810dce Extracting [==================================================>]  2.182kB/2.182kB
+ 7089b9810dce Pull complete 
+ redis Pulled 
+ api  Built
+ Network pl-teste-1a04c6e9b4c1_backend  Creating
+ Network pl-teste-1a04c6e9b4c1_backend  Created
+ Volume "pl-teste-1a04c6e9b4c1_redis_data"  Creating
+ Volume "pl-teste-1a04c6e9b4c1_redis_data"  Created
+ Container pl-teste-1a04c6e9b4c1-redis-1  Creating
+ Container pl-teste-1a04c6e9b4c1-redis-1  Created
+ Container pl-teste-1a04c6e9b4c1-api-1  Creating
+ Container pl-teste-1a04c6e9b4c1-api-1  Created
+ Container pl-teste-1a04c6e9b4c1-redis-1  Starting
+ Container pl-teste-1a04c6e9b4c1-redis-1  Started
+ Container pl-teste-1a04c6e9b4c1-redis-1  Waiting
+ Container pl-teste-1a04c6e9b4c1-redis-1  Healthy
+ Container pl-teste-1a04c6e9b4c1-api-1  Starting
+ Container pl-teste-1a04c6e9b4c1-api-1  Started
+ Container pl-teste-1a04c6e9b4c1-api-1  Waiting
+ Container pl-teste-1a04c6e9b4c1-redis-1  Waiting
+ Container pl-teste-1a04c6e9b4c1-redis-1  Healthy
+ Container pl-teste-1a04c6e9b4c1-api-1  Healthy
+$ docker compose -p pl-teste-1a04c6e9b4c1 -f /home/runner/work/trabalho-final-da-disciplina-de-programacao-em-linux/trabalho-final-da-disciplina-de-programacao-em-linux/docker-compose.yml ps -q api
+9b8bd38e9459f649217ce81d7bc6378bed3af2bf07bf5b789287c904a4bc6324
+$ docker compose -p pl-teste-1a04c6e9b4c1 -f /home/runner/work/trabalho-final-da-disciplina-de-programacao-em-linux/trabalho-final-da-disciplina-de-programacao-em-linux/docker-compose.yml ps -q redis
+f0623aa464849ca56761af5a84ffaaea3825878205273d5cafcc65e9ae9859fe
+$ docker compose -p pl-teste-1a04c6e9b4c1 -f /home/runner/work/trabalho-final-da-disciplina-de-programacao-em-linux/trabalho-final-da-disciplina-de-programacao-em-linux/docker-compose.yml ps
+NAME                            IMAGE                                                                                    COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+pl-teste-1a04c6e9b4c1-api-1     pl-teste-1a04c6e9b4c1-api                                                                "gunicorn --bind 0.0…"   api       12 seconds ago   Up 5 seconds (healthy)    127.0.0.1:43719->8000/tcp
+pl-teste-1a04c6e9b4c1-redis-1   redis:8-alpine@sha256:5af80107c1eeecb484a2269b80a26d12bfa6521787da4663bd9f19f60a163483   "docker-entrypoint.s…"   redis     12 seconds ago   Up 11 seconds (healthy)   6379/tcp
+$ docker compose -p pl-teste-1a04c6e9b4c1 -f /home/runner/work/trabalho-final-da-disciplina-de-programacao-em-linux/trabalho-final-da-disciplina-de-programacao-em-linux/docker-compose.yml exec -T api python --version
+Python 3.13.18
+$ docker compose -p pl-teste-1a04c6e9b4c1 -f /home/runner/work/trabalho-final-da-disciplina-de-programacao-em-linux/trabalho-final-da-disciplina-de-programacao-em-linux/docker-compose.yml exec -T redis redis-server --version
+Redis server v=8.12.0 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=74c294bbb676e62f
+$ docker compose -p pl-teste-1a04c6e9b4c1 -f /home/runner/work/trabalho-final-da-disciplina-de-programacao-em-linux/trabalho-final-da-disciplina-de-programacao-em-linux/docker-compose.yml exec -T api pip freeze
+blinker==1.9.0
+click==8.5.1
+Flask==3.1.3
+gunicorn==27.0.1
+itsdangerous==2.2.0
+Jinja2==3.1.6
+MarkupSafe==3.0.4
+redis==8.2.0
+Werkzeug==3.1.9
+WARNING: The directory '/home/appuser/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+HTTP GET /health -> 200 {"redis":"PONG","status":"ok"}
+PASS | Healthcheck HTTP confirma PONG | (200, {'redis': 'PONG', 'status': 'ok'})
+HTTP PUT /api/valores/disciplina -> 200 {"chave":"disciplina","valor":"Programação em Linux"}
+PASS | Inserção de valor Unicode | (200, {'chave': 'disciplina', 'valor': 'Programação em Linux'})
+HTTP GET /api/valores/disciplina -> 200 {"chave":"disciplina","valor":"Programação em Linux"}
+PASS | Consulta recupera valor gravado | (200, {'chave': 'disciplina', 'valor': 'Programação em Linux'})
+HTTP PUT /api/valores/disciplina -> 200 {"chave":"disciplina","valor":"Docker Compose com Redis: dado persistente"}
+PASS | Atualização de chave existente | (200, {'chave': 'disciplina', 'valor': 'Docker Compose com Redis: dado persistente'})
+$ docker compose -p pl-teste-1a04c6e9b4c1 -f /home/runner/work/trabalho-final-da-disciplina-de-programacao-em-linux/trabalho-final-da-disciplina-de-programacao-em-linux/docker-compose.yml exec -T redis redis-cli --raw GET pl:disciplina
+Docker Compose com Redis: dado persistente
+PASS | Redis CLI confirma o dado da API | 'Docker Compose com Redis: dado persistente'
+$ docker compose -p pl-teste-1a04c6e9b4c1 -f /home/runner/work/trabalho-final-da-disciplina-de-programacao-em-linux/trabalho-final-da-disciplina-de-programacao-em-linux/docker-compose.yml exec -T api python -c import json,socket; from app import db; print(json.dumps({'dns_redis':socket.gethostbyname('redis'),'ping':db.ping(),'value':db.get('pl:disciplina')}))
+{"dns_redis": "172.18.0.2", "ping": true, "value": "Docker Compose com Redis: dado persistente"}
+PASS | API se comunica com Redis pelo DNS interno | True
+$ docker inspect --format {{json .Mounts}} f0623aa464849ca56761af5a84ffaaea3825878205273d5cafcc65e9ae9859fe
+[{"Type":"volume","Name":"pl-teste-1a04c6e9b4c1_redis_data","Source":"/var/lib/docker/volumes/pl-teste-1a04c6e9b4c1_redis_data/_data","Destination":"/data","Driver":"local","Mode":"rw","RW":true,"Propagation":""}]
+$ docker compose -p pl-teste-1a04c6e9b4c1 -f /home/runner/work/trabalho-final-da-disciplina-de-programacao-em-linux/trabalho-final-da-disciplina-de-programacao-em-linux/docker-compose.yml exec -T redis redis-cli --raw CONFIG GET appendonly
+appendonly
+yes
+PASS | AOF está habilitado | 'yes'
+PASS | Interface sem rolagem horizontal: 01-antes.png | True
+HTTP GET /api/valores/nao_existe -> 404 {"erro":"Chave não encontrada."}
+PASS | Chave ausente retorna 404 | 404
+HTTP PUT /api/valores/invalida%20chave -> 400 {"erro":"Chave: use 1 a 64 letras sem acento, números, _ ou -."}
+PASS | Chave inválida retorna 400 | 400
+HTTP PUT /api/valores/erro -> 400 {"erro":"Envie um objeto JSON apenas com o campo \"valor\"."}
+PASS | JSON malformado retorna 400 | 400
+HTTP PUT /api/valores/erro -> 400 {"erro":"Envie um objeto JSON apenas com o campo \"valor\"."}
+PASS | Objeto sem valor retorna 400 | 400
+HTTP PUT /api/valores/erro -> 400 {"erro":"O valor deve ser texto com até 4096 caracteres."}
+PASS | Valor numérico retorna 400 | 400
+HTTP PUT /api/valores/erro -> 400 {"erro":"O valor deve ser texto com até 4096 caracteres."}
+PASS | Valor acima de 4096 caracteres retorna 400 | 400
+HTTP PUT /api/valores/erro -> 413 {"erro":"Request Entity Too Large"}
+PASS | Corpo acima de 32 KiB retorna 413 | 413
+HTTP POST /api/valores/erro -> 405 {"erro":"Method Not Allowed"}
+PASS | Método não permitido retorna 405 | 405
+HTTP PUT /api/valores/vazio -> 200 {"chave":"vazio","valor":""}
+PASS | String vazia pode ser armazenada | 200
+HTTP GET /api/valores/vazio -> 200 {"chave":"vazio","valor":""}
+PASS | String vazia não é confundida com ausência | (200, {'chave': 'vazio', 'valor': ''})
+HTTP DELETE /api/valores/vazio -> 204 
+PASS | Exclusão retorna 204 | 204
+HTTP GET /api/valores/vazio -> 404 {"erro":"Chave não encontrada."}
+PASS | Chave excluída retorna 404 | 404
+HTTP DELETE /api/valores/vazio -> 404 {"erro":"Chave não encontrada."}
+PASS | Excluir chave ausente retorna 404 | 404
+$ docker compose -p pl-teste-1a04c6e9b4c1 -f /home/runner/work/trabalho-final-da-disciplina-de-programacao-em-linux/trabalho-final-da-disciplina-de-programacao-em-linux/docker-compose.yml stop redis
+
+ Container pl-teste-1a04c6e9b4c1-redis-1  Stopping
+ Container pl-teste-1a04c6e9b4c1-redis-1  Stopped
+HTTP GET /health -> 503 {"erro":"Redis indisponível. Tente novamente em instantes."}
+PASS | Health retorna 503 com Redis parado | 503
+HTTP GET /api/valores/disciplina -> 503 {"erro":"Redis indisponível. Tente novamente em instantes."}
+PASS | Consulta retorna 503 com Redis parado | 503
+$ docker compose -p pl-teste-1a04c6e9b4c1 -f /home/runner/work/trabalho-final-da-disciplina-de-programacao-em-linux/trabalho-final-da-disciplina-de-programacao-em-linux/docker-compose.yml up -d --wait --wait-timeout 120
+
+ Container pl-teste-1a04c6e9b4c1-api-1  Recreate
+ Container pl-teste-1a04c6e9b4c1-api-1  Recreated
+ Container pl-teste-1a04c6e9b4c1-redis-1  Starting
+ Container pl-teste-1a04c6e9b4c1-redis-1  Started
+ Container pl-teste-1a04c6e9b4c1-redis-1  Waiting
+ Container pl-teste-1a04c6e9b4c1-redis-1  Healthy
+ Container pl-teste-1a04c6e9b4c1-api-1  Starting
+ Container pl-teste-1a04c6e9b4c1-api-1  Started
+ Container pl-teste-1a04c6e9b4c1-redis-1  Waiting
+ Container pl-teste-1a04c6e9b4c1-api-1  Waiting
+ Container pl-teste-1a04c6e9b4c1-redis-1  Healthy
+ Container pl-teste-1a04c6e9b4c1-api-1  Healthy
+HTTP GET /health -> 200 {"redis":"PONG","status":"ok"}
+PASS | API recupera conexão após retorno do Redis | 200
+$ docker compose -p pl-teste-1a04c6e9b4c1 -f /home/runner/work/trabalho-final-da-disciplina-de-programacao-em-linux/trabalho-final-da-disciplina-de-programacao-em-linux/docker-compose.yml down
+
+ Container pl-teste-1a04c6e9b4c1-api-1  Stopping
+ Container pl-teste-1a04c6e9b4c1-api-1  Stopped
+ Container pl-teste-1a04c6e9b4c1-api-1  Removing
+ Container pl-teste-1a04c6e9b4c1-api-1  Removed
+ Container pl-teste-1a04c6e9b4c1-redis-1  Stopping
+ Container pl-teste-1a04c6e9b4c1-redis-1  Stopped
+ Container pl-teste-1a04c6e9b4c1-redis-1  Removing
+ Container pl-teste-1a04c6e9b4c1-redis-1  Removed
+ Network pl-teste-1a04c6e9b4c1_backend  Removing
+ Network pl-teste-1a04c6e9b4c1_backend  Removed
+$ docker compose -p pl-teste-1a04c6e9b4c1 -f /home/runner/work/trabalho-final-da-disciplina-de-programacao-em-linux/trabalho-final-da-disciplina-de-programacao-em-linux/docker-compose.yml ps -a -q
+
+PASS | Containers foram removidos | ''
+$ docker volume inspect pl-teste-1a04c6e9b4c1_redis_data
+[
+    {
+        "CreatedAt": "2026-12-01T13:56:39Z",
+        "Driver": "local",
+        "Labels": {
+            "com.docker.compose.config-hash": "917c2707f64b096375cb72b2e5c892729ae5e118d2c91ad301339f23e07b6a98",
+            "com.docker.compose.project": "pl-teste-1a04c6e9b4c1",
+            "com.docker.compose.version": "2.38.2",
+            "com.docker.compose.volume": "redis_data"
+        },
+        "Mountpoint": "/var/lib/docker/volumes/pl-teste-1a04c6e9b4c1_redis_data/_data",
+        "Name": "pl-teste-1a04c6e9b4c1_redis_data",
+        "Options": null,
+        "Scope": "local"
+    }
+]
+$ docker compose -p pl-teste-1a04c6e9b4c1 -f /home/runner/work/trabalho-final-da-disciplina-de-programacao-em-linux/trabalho-final-da-disciplina-de-programacao-em-linux/docker-compose.yml up -d --wait --wait-timeout 120
+
+ Network pl-teste-1a04c6e9b4c1_backend  Creating
+ Network pl-teste-1a04c6e9b4c1_backend  Created
+ Container pl-teste-1a04c6e9b4c1-redis-1  Creating
+ Container pl-teste-1a04c6e9b4c1-redis-1  Created
+ Container pl-teste-1a04c6e9b4c1-api-1  Creating
+ Container pl-teste-1a04c6e9b4c1-api-1  Created
+ Container pl-teste-1a04c6e9b4c1-redis-1  Starting
+ Container pl-teste-1a04c6e9b4c1-redis-1  Started
+ Container pl-teste-1a04c6e9b4c1-redis-1  Waiting
+ Container pl-teste-1a04c6e9b4c1-redis-1  Healthy
+ Container pl-teste-1a04c6e9b4c1-api-1  Starting
+ Container pl-teste-1a04c6e9b4c1-api-1  Started
+ Container pl-teste-1a04c6e9b4c1-api-1  Waiting
+ Container pl-teste-1a04c6e9b4c1-redis-1  Waiting
+ Container pl-teste-1a04c6e9b4c1-redis-1  Healthy
+ Container pl-teste-1a04c6e9b4c1-api-1  Healthy
+$ docker compose -p pl-teste-1a04c6e9b4c1 -f /home/runner/work/trabalho-final-da-disciplina-de-programacao-em-linux/trabalho-final-da-disciplina-de-programacao-em-linux/docker-compose.yml ps -q api
+a4aec9a52cf694b4b51db77b49dd4714633045a588c748ef2af0ca35b6de4ee4
+$ docker compose -p pl-teste-1a04c6e9b4c1 -f /home/runner/work/trabalho-final-da-disciplina-de-programacao-em-linux/trabalho-final-da-disciplina-de-programacao-em-linux/docker-compose.yml ps -q redis
+278fff2c270f3549e32ef9dc9a9a15b7caea222846ce9a61921e3d6b3f64c506
+PASS | Container api foi efetivamente recriado | True
+PASS | Container redis foi efetivamente recriado | True
+HTTP GET /api/valores/disciplina -> 200 {"chave":"disciplina","valor":"Docker Compose com Redis: dado persistente"}
+PASS | Valor persiste após recriação completa | (200, {'chave': 'disciplina', 'valor': 'Docker Compose com Redis: dado persistente'})
+$ docker inspect --format {{json .Mounts}} 278fff2c270f3549e32ef9dc9a9a15b7caea222846ce9a61921e3d6b3f64c506
+[{"Type":"volume","Name":"pl-teste-1a04c6e9b4c1_redis_data","Source":"/var/lib/docker/volumes/pl-teste-1a04c6e9b4c1_redis_data/_data","Destination":"/data","Driver":"local","Mode":"rw","RW":true,"Propagation":""}]
+PASS | Mesmo volume reutilizado | 'pl-teste-1a04c6e9b4c1_redis_data'
+$ docker compose -p pl-teste-1a04c6e9b4c1 -f /home/runner/work/trabalho-final-da-disciplina-de-programacao-em-linux/trabalho-final-da-disciplina-de-programacao-em-linux/docker-compose.yml exec -T redis sh -c ls -l /data/appendonlydir
+total 12
+-rw-------    1 redis    redis           89 Dec  1 13:56 appendonly.aof.1.base.rdb
+-rw-------    1 redis    redis          227 Dec  1 13:56 appendonly.aof.1.incr.aof
+-rw-------    1 redis    redis          102 Dec  1 13:57 appendonly.aof.manifest
+PASS | Interface sem rolagem horizontal: 02-depois.png | True
+$ docker compose -p pl-teste-1a04c6e9b4c1 -f /home/runner/work/trabalho-final-da-disciplina-de-programacao-em-linux/trabalho-final-da-disciplina-de-programacao-em-linux/docker-compose.yml logs --no-color --tail 150
+redis-1  | Starting Redis Server
+redis-1  | 1:C 01 Dec 2026 13:57:09.387 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+redis-1  | 1:C 01 Dec 2026 13:57:09.388 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+redis-1  | 1:C 01 Dec 2026 13:57:09.388 * Redis version=8.12.0, bits=64, commit=00000000, modified=1, pid=1, just started
+redis-1  | 1:C 01 Dec 2026 13:57:09.388 * Configuration loaded
+redis-1  | 1:M 01 Dec 2026 13:57:09.418 * monotonic clock: X86 TSC @ 2699 ticks/us
+redis-1  | 1:M 01 Dec 2026 13:57:09.419 * Running mode=standalone, port=6379.
+redis-1  | 1:M 01 Dec 2026 13:57:09.419 * <bf> RedisBloom version 8.12.0 (Git=unknown)
+redis-1  | 1:M 01 Dec 2026 13:57:09.419 * <bf> Registering configuration options: [
+redis-1  | 1:M 01 Dec 2026 13:57:09.419 * <bf> 	{ bf-error-rate       :      0.01 }
+redis-1  | 1:M 01 Dec 2026 13:57:09.419 * <bf> 	{ bf-initial-size     :       100 }
+redis-1  | 1:M 01 Dec 2026 13:57:09.419 * <bf> 	{ bf-expansion-factor :         2 }
+redis-1  | 1:M 01 Dec 2026 13:57:09.419 * <bf> 	{ cf-bucket-size      :         2 }
+redis-1  | 1:M 01 Dec 2026 13:57:09.419 * <bf> 	{ cf-initial-size     :      1024 }
+redis-1  | 1:M 01 Dec 2026 13:57:09.419 * <bf> 	{ cf-max-iterations   :        20 }
+redis-1  | 1:M 01 Dec 2026 13:57:09.419 * <bf> 	{ cf-expansion-factor :         1 }
+redis-1  | 1:M 01 Dec 2026 13:57:09.420 * <bf> 	{ cf-max-expansions   :        32 }
+redis-1  | 1:M 01 Dec 2026 13:57:09.420 * <bf> ]
+redis-1  | 1:M 01 Dec 2026 13:57:09.420 * Module 'bf' loaded from /usr/local/lib/redis/modules//redisbloom.so
+redis-1  | 1:M 01 Dec 2026 13:57:09.423 * <search> search-workers default: 2 (min of MAX_WORKER_THREADS=16 and CPU cores)
+redis-1  | 1:M 01 Dec 2026 13:57:09.423 * <search> Redis version found by RedisSearch : 8.12.0 - oss
+redis-1  | 1:M 01 Dec 2026 13:57:09.423 * <search> RediSearch version 8.12.1 (Git=)
+redis-1  | 1:M 01 Dec 2026 13:57:09.423 * <search> gc: ON, prefix min length: 2, min word length to stem: 4, prefix max expansions: 200, query timeout (ms): 500, timeout policy: return, oom policy: return, cursor read size: 1000, cursor max idle (ms): 300000, max doctable size: 1000000, max number of search results:  1000000, default scorer: BM25STD, 
+redis-1  | 1:M 01 Dec 2026 13:57:09.423 * <search> Initialized thread pools!
+redis-1  | 1:M 01 Dec 2026 13:57:09.423 * <search> Enabled workers threadpool of size 2
+redis-1  | 1:M 01 Dec 2026 13:57:09.423 * <search> Subscribe to config changes
+redis-1  | 1:M 01 Dec 2026 13:57:09.423 * <search> Subscribe to cluster slot migration events
+redis-1  | 1:M 01 Dec 2026 13:57:09.423 * <search> Subscribe to cluster topology change events
+redis-1  | 1:M 01 Dec 2026 13:57:09.423 * <search> Enabled role change notification
+redis-1  | 1:M 01 Dec 2026 13:57:09.424 * <search> Cluster configuration: AUTO partitions, type: 0, coordinator timeout: 0ms
+redis-1  | 1:M 01 Dec 2026 13:57:09.424 * Module 'search' loaded from /usr/local/lib/redis/modules//redisearch.so
+redis-1  | 1:M 01 Dec 2026 13:57:09.424 * <timeseries> RedisTimeSeries version 81200, git_sha=
+redis-1  | 1:M 01 Dec 2026 13:57:09.424 * <timeseries> Redis version found by RedisTimeSeries : 8.12.0 - oss
+redis-1  | 1:M 01 Dec 2026 13:57:09.424 * <timeseries> Registering configuration options: [
+redis-1  | 1:M 01 Dec 2026 13:57:09.424 * <timeseries> 	{ ts-compaction-policy   :              }
+redis-1  | 1:M 01 Dec 2026 13:57:09.424 * <timeseries> 	{ ts-num-threads         :            3 }
+redis-1  | 1:M 01 Dec 2026 13:57:09.424 * <timeseries> 	{ ts-libmr-protocol      :     INTERNAL }
+redis-1  | 1:M 01 Dec 2026 13:57:09.424 * <timeseries> 	{ ts-retention-policy    :            0 }
+redis-1  | 1:M 01 Dec 2026 13:57:09.424 * <timeseries> 	{ ts-duplicate-policy    :        block }
+redis-1  | 1:M 01 Dec 2026 13:57:09.424 * <timeseries> 	{ ts-chunk-size-bytes    :         4096 }
+redis-1  | 1:M 01 Dec 2026 13:57:09.424 * <timeseries> 	{ ts-encoding            :   compressed }
+redis-1  | 1:M 01 Dec 2026 13:57:09.424 * <timeseries> 	{ ts-ignore-max-time-diff:            0 }
+redis-1  | 1:M 01 Dec 2026 13:57:09.424 * <timeseries> 	{ ts-ignore-max-val-diff :     0.000000 }
+redis-1  | 1:M 01 Dec 2026 13:57:09.424 * <timeseries> 	{ ts-topology-events     :         true }
+redis-1  | 1:M 01 Dec 2026 13:57:09.425 * <timeseries> ]
+redis-1  | 1:M 01 Dec 2026 13:57:09.425 * <timeseries> Detected redis oss (cluster-enabled=no)
+redis-1  | 1:M 01 Dec 2026 13:57:09.425 * <timeseries> Subscribe to ASM events
+redis-1  | 1:M 01 Dec 2026 13:57:09.425 * <timeseries> Subscribe to topology changes events
+redis-1  | 1:M 01 Dec 2026 13:57:09.425 * <timeseries> Enabled diskless replication
+redis-1  | 1:M 01 Dec 2026 13:57:09.425 * Module 'timeseries' loaded from /usr/local/lib/redis/modules//redistimeseries.so
+redis-1  | 1:M 01 Dec 2026 13:57:09.425 * <ReJSON> Created new data type 'ReJSON-RL'
+redis-1  | 1:M 01 Dec 2026 13:57:09.425 * <ReJSON> version: 81200 git sha: unknown branch: unknown
+redis-1  | 1:M 01 Dec 2026 13:57:09.425 * <ReJSON> Exported RedisJSON_V1 API
+redis-1  | 1:M 01 Dec 2026 13:57:09.425 * <ReJSON> Exported RedisJSON_V2 API
+redis-1  | 1:M 01 Dec 2026 13:57:09.425 * <ReJSON> Exported RedisJSON_V3 API
+redis-1  | 1:M 01 Dec 2026 13:57:09.425 * <ReJSON> Exported RedisJSON_V4 API
+redis-1  | 1:M 01 Dec 2026 13:57:09.425 * <ReJSON> Exported RedisJSON_V5 API
+redis-1  | 1:M 01 Dec 2026 13:57:09.425 * <ReJSON> Exported RedisJSON_V6 API
+redis-1  | 1:M 01 Dec 2026 13:57:09.425 * <ReJSON> Exported RedisJSON_V7 API
+redis-1  | 1:M 01 Dec 2026 13:57:09.425 * <ReJSON> Exported RedisJSON_V8 API
+redis-1  | 1:M 01 Dec 2026 13:57:09.425 * <ReJSON> Exported RedisJSON_V9 API
+redis-1  | 1:M 01 Dec 2026 13:57:09.425 * <ReJSON> Exported RedisJSON_V10 API
+redis-1  | 1:M 01 Dec 2026 13:57:09.425 * <ReJSON> Enabled diskless replication
+redis-1  | 1:M 01 Dec 2026 13:57:09.425 * <ReJSON> Initialized shared string cache, thread safe: true.
+redis-1  | 1:M 01 Dec 2026 13:57:09.425 * Module 'ReJSON' loaded from /usr/local/lib/redis/modules//rejson.so
+redis-1  | 1:M 01 Dec 2026 13:57:09.425 * <search> Acquired RedisJSON_V10 API
+redis-1  | 1:M 01 Dec 2026 13:57:09.426 * Server initialized
+redis-1  | 1:M 01 Dec 2026 13:57:09.426 * <search> Changing workers threadpool size from 2 to 4
+redis-1  | 1:M 01 Dec 2026 13:57:09.426 * <search> LOAD start source=AOF sst=false disk=rebuild-from-keyspace
+redis-1  | 1:M 01 Dec 2026 13:57:09.426 * Reading RDB base file on AOF loading...
+redis-1  | 1:M 01 Dec 2026 13:57:09.426 * Loading RDB produced by version 8.12.0
+redis-1  | 1:M 01 Dec 2026 13:57:09.426 * RDB age 29 seconds
+redis-1  | 1:M 01 Dec 2026 13:57:09.426 * RDB memory usage when created 1.42 Mb
+redis-1  | 1:M 01 Dec 2026 13:57:09.426 * RDB is base AOF
+redis-1  | 1:M 01 Dec 2026 13:57:09.426 * Done loading RDB, keys loaded: 0, keys expired: 0.
+redis-1  | 1:M 01 Dec 2026 13:57:09.426 * <search> Draining workers thread pool with threshold 100
+redis-1  | 1:M 01 Dec 2026 13:57:09.426 * DB loaded from base file appendonly.aof.1.base.rdb: 0.000 seconds
+redis-1  | 1:M 01 Dec 2026 13:57:09.426 * DB loaded from incr file appendonly.aof.1.incr.aof: 0.000 seconds
+redis-1  | 1:M 01 Dec 2026 13:57:09.426 * <search> Waiting for 0 queued jobs on 4 workers before resizing the workers threadpool
+redis-1  | 1:M 01 Dec 2026 13:57:09.426 * <search> Changing workers threadpool size from 4 to 2
+redis-1  | 1:M 01 Dec 2026 13:57:09.426 * <search> Scheduling config_reduce_threads_job to remove 2 threads ASAP
+redis-1  | 1:M 01 Dec 2026 13:57:09.426 * <search> LOAD end disk=rebuild-from-keyspace ok=true
+redis-1  | 1:M 01 Dec 2026 13:57:09.426 * DB loaded from append only file: 0.000 seconds
+redis-1  | 1:M 01 Dec 2026 13:57:09.427 * Opening AOF incr file appendonly.aof.1.incr.aof on server start
+redis-1  | 1:M 01 Dec 2026 13:57:09.427 * Ready to accept connections tcp
+redis-1  | 1:M 01 Dec 2026 13:57:09.427 # WARNING: Redis does not require authentication and is not protected by network restrictions. Redis will accept connections from any IP address on any network interface.
+api-1    | [2026-12-01 13:57:15 +0000] [1] [INFO] Starting gunicorn 27.0.1
+api-1    | [2026-12-01 13:57:15 +0000] [1] [INFO] Listening at: http://0.0.0.0:8000 (1)
+api-1    | [2026-12-01 13:57:15 +0000] [1] [INFO] Using worker: sync
+api-1    | [2026-12-01 13:57:15 +0000] [7] [INFO] Booting worker with pid: 7
+api-1    | [2026-12-01 13:57:15 +0000] [8] [INFO] Booting worker with pid: 8
+api-1    | [2026-12-01 13:57:15 +0000] [1] [ERROR] Control server error: [Errno 13] Permission denied: '/home/appuser'
+api-1    | 127.0.0.1 - - [01/Dec/2026:13:57:20 +0000] "GET /health HTTP/1.1" 200 31 "-" "Python-urllib/3.13"
+api-1    | 172.18.0.1 - - [01/Dec/2026:13:57:20 +0000] "GET /api/valores/disciplina HTTP/1.1" 200 76 "-" "Python-urllib/3.13"
+api-1    | 172.18.0.1 - - [01/Dec/2026:13:57:21 +0000] "GET / HTTP/1.1" 200 2690 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36"
+api-1    | 172.18.0.1 - - [01/Dec/2026:13:57:21 +0000] "GET /static/app.js HTTP/1.1" 200 0 "http://127.0.0.1:43719/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36"
+api-1    | 172.18.0.1 - - [01/Dec/2026:13:57:21 +0000] "GET /static/style.css HTTP/1.1" 200 0 "http://127.0.0.1:43719/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36"
+api-1    | 172.18.0.1 - - [01/Dec/2026:13:57:21 +0000] "GET /health HTTP/1.1" 200 31 "http://127.0.0.1:43719/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36"
+api-1    | 172.18.0.1 - - [01/Dec/2026:13:57:21 +0000] "GET /api/valores/disciplina HTTP/1.1" 200 76 "http://127.0.0.1:43719/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36"
+api-1    | 172.18.0.1 - - [01/Dec/2026:13:57:21 +0000] "GET /health HTTP/1.1" 200 31 "http://127.0.0.1:43719/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36"
+$ docker compose -p pl-teste-1a04c6e9b4c1 -f /home/runner/work/trabalho-final-da-disciplina-de-programacao-em-linux/trabalho-final-da-disciplina-de-programacao-em-linux/docker-compose.yml down --volumes --remove-orphans
+
+ Container pl-teste-1a04c6e9b4c1-api-1  Stopping
+ Container pl-teste-1a04c6e9b4c1-api-1  Stopped
+ Container pl-teste-1a04c6e9b4c1-api-1  Removing
+ Container pl-teste-1a04c6e9b4c1-api-1  Removed
+ Container pl-teste-1a04c6e9b4c1-redis-1  Stopping
+ Container pl-teste-1a04c6e9b4c1-redis-1  Stopped
+ Container pl-teste-1a04c6e9b4c1-redis-1  Removing
+ Container pl-teste-1a04c6e9b4c1-redis-1  Removed
+ Volume pl-teste-1a04c6e9b4c1_redis_data  Removing
+ Network pl-teste-1a04c6e9b4c1_backend  Removing
+ Volume pl-teste-1a04c6e9b4c1_redis_data  Removed
+ Network pl-teste-1a04c6e9b4c1_backend  Removed
+RESULTADO: passed | 31/31 verificações

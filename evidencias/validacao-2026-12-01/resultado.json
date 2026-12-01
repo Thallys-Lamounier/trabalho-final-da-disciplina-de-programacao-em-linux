@@ -1,0 +1,297 @@
+{
+  "status": "passed",
+  "started_at_utc": "2026-12-01T13:56:21.682406+00:00",
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "project": "pl-teste-1a04c6e9b4c1",
+  "port": 43719,
+  "run_url": "https://github.com/Thallys-Lamounier/trabalho-final-da-disciplina-de-programacao-em-linux/actions/runs/46661550562",
+  "checks": [
+    {
+      "name": "Projeto de teste começa sem containers",
+      "passed": true,
+      "actual": "",
+      "expected": ""
+    },
+    {
+      "name": "Healthcheck HTTP confirma PONG",
+      "passed": true,
+      "actual": [
+        200,
+        {
+          "redis": "PONG",
+          "status": "ok"
+        }
+      ],
+      "expected": [
+        200,
+        {
+          "status": "ok",
+          "redis": "PONG"
+        }
+      ]
+    },
+    {
+      "name": "Inserção de valor Unicode",
+      "passed": true,
+      "actual": [
+        200,
+        {
+          "chave": "disciplina",
+          "valor": "Programação em Linux"
+        }
+      ],
+      "expected": [
+        200,
+        {
+          "chave": "disciplina",
+          "valor": "Programação em Linux"
+        }
+      ]
+    },
+    {
+      "name": "Consulta recupera valor gravado",
+      "passed": true,
+      "actual": [
+        200,
+        {
+          "chave": "disciplina",
+          "valor": "Programação em Linux"
+        }
+      ],
+      "expected": [
+        200,
+        {
+          "chave": "disciplina",
+          "valor": "Programação em Linux"
+        }
+      ]
+    },
+    {
+      "name": "Atualização de chave existente",
+      "passed": true,
+      "actual": [
+        200,
+        {
+          "chave": "disciplina",
+          "valor": "Docker Compose com Redis: dado persistente"
+        }
+      ],
+      "expected": [
+        200,
+        {
+          "chave": "disciplina",
+          "valor": "Docker Compose com Redis: dado persistente"
+        }
+      ]
+    },
+    {
+      "name": "Redis CLI confirma o dado da API",
+      "passed": true,
+      "actual": "Docker Compose com Redis: dado persistente",
+      "expected": "Docker Compose com Redis: dado persistente"
+    },
+    {
+      "name": "API se comunica com Redis pelo DNS interno",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "AOF está habilitado",
+      "passed": true,
+      "actual": "yes",
+      "expected": "yes"
+    },
+    {
+      "name": "Interface sem rolagem horizontal: 01-antes.png",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "Chave ausente retorna 404",
+      "passed": true,
+      "actual": 404,
+      "expected": 404
+    },
+    {
+      "name": "Chave inválida retorna 400",
+      "passed": true,
+      "actual": 400,
+      "expected": 400
+    },
+    {
+      "name": "JSON malformado retorna 400",
+      "passed": true,
+      "actual": 400,
+      "expected": 400
+    },
+    {
+      "name": "Objeto sem valor retorna 400",
+      "passed": true,
+      "actual": 400,
+      "expected": 400
+    },
+    {
+      "name": "Valor numérico retorna 400",
+      "passed": true,
+      "actual": 400,
+      "expected": 400
+    },
+    {
+      "name": "Valor acima de 4096 caracteres retorna 400",
+      "passed": true,
+      "actual": 400,
+      "expected": 400
+    },
+    {
+      "name": "Corpo acima de 32 KiB retorna 413",
+      "passed": true,
+      "actual": 413,
+      "expected": 413
+    },
+    {
+      "name": "Método não permitido retorna 405",
+      "passed": true,
+      "actual": 405,
+      "expected": 405
+    },
+    {
+      "name": "String vazia pode ser armazenada",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "String vazia não é confundida com ausência",
+      "passed": true,
+      "actual": [
+        200,
+        {
+          "chave": "vazio",
+          "valor": ""
+        }
+      ],
+      "expected": [
+        200,
+        {
+          "chave": "vazio",
+          "valor": ""
+        }
+      ]
+    },
+    {
+      "name": "Exclusão retorna 204",
+      "passed": true,
+      "actual": 204,
+      "expected": 204
+    },
+    {
+      "name": "Chave excluída retorna 404",
+      "passed": true,
+      "actual": 404,
+      "expected": 404
+    },
+    {
+      "name": "Excluir chave ausente retorna 404",
+      "passed": true,
+      "actual": 404,
+      "expected": 404
+    },
+    {
+      "name": "Health retorna 503 com Redis parado",
+      "passed": true,
+      "actual": 503,
+      "expected": 503
+    },
+    {
+      "name": "Consulta retorna 503 com Redis parado",
+      "passed": true,
+      "actual": 503,
+      "expected": 503
+    },
+    {
+      "name": "API recupera conexão após retorno do Redis",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Containers foram removidos",
+      "passed": true,
+      "actual": "",
+      "expected": ""
+    },
+    {
+      "name": "Container api foi efetivamente recriado",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "Container redis foi efetivamente recriado",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "Valor persiste após recriação completa",
+      "passed": true,
+      "actual": [
+        200,
+        {
+          "chave": "disciplina",
+          "valor": "Docker Compose com Redis: dado persistente"
+        }
+      ],
+      "expected": [
+        200,
+        {
+          "chave": "disciplina",
+          "valor": "Docker Compose com Redis: dado persistente"
+        }
+      ]
+    },
+    {
+      "name": "Mesmo volume reutilizado",
+      "passed": true,
+      "actual": "pl-teste-1a04c6e9b4c1_redis_data",
+      "expected": "pl-teste-1a04c6e9b4c1_redis_data"
+    },
+    {
+      "name": "Interface sem rolagem horizontal: 02-depois.png",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    }
+  ],
+  "screenshots": [
+    "03-mobile.png",
+    "01-antes.png",
+    "02-depois.png"
+  ],
+  "commit": "631e0a5156c34c23a9eab83e4e2bdf128c0f14bf",
+  "docker_version": "Docker version 28.0.4, build b8034c0",
+  "compose_version": "Docker Compose version v2.38.2",
+  "docker_server": "28.0.4 / Ubuntu 24.04.5 LTS / x86_64",
+  "containers_before": {
+    "api": "9b8bd38e9459f649217ce81d7bc6378bed3af2bf07bf5b789287c904a4bc6324",
+    "redis": "f0623aa464849ca56761af5a84ffaaea3825878205273d5cafcc65e9ae9859fe"
+  },
+  "python_version": "Python 3.13.18",
+  "redis_version": "Redis server v=8.12.0 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=74c294bbb676e62f",
+  "python_packages": "blinker==1.9.0\nclick==8.5.1\nFlask==3.1.3\ngunicorn==27.0.1\nitsdangerous==2.2.0\nJinja2==3.1.6\nMarkupSafe==3.0.4\nredis==8.2.0\nWerkzeug==3.1.9",
+  "communication": {
+    "dns_redis": "172.18.0.2",
+    "ping": true,
+    "value": "Docker Compose com Redis: dado persistente"
+  },
+  "volume": "pl-teste-1a04c6e9b4c1_redis_data",
+  "containers_after": {
+    "api": "a4aec9a52cf694b4b51db77b49dd4714633045a588c748ef2af0ca35b6de4ee4",
+    "redis": "278fff2c270f3549e32ef9dc9a9a15b7caea222846ce9a61921e3d6b3f64c506"
+  },
+  "cleanup": "completed",
+  "finished_at_utc": "2026-12-01T13:57:22.580284+00:00",
+  "passed_checks": 31
+}

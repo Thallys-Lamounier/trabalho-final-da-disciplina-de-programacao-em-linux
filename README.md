@@ -11,6 +11,14 @@ Uma API HTTP para armazenar e recuperar valores no Redis. O projeto inclui
 uma interface de demonstração, Docker Compose comentado linha a linha,
 persistência em volume, testes de integração e documentação técnica.
 
+**Validação:** 31/31 verificações aprovadas em Ubuntu 24.04 no
+[GitHub Actions](https://github.com/Thallys-Lamounier/trabalho-final-da-disciplina-de-programacao-em-linux/actions/runs/46661550562).
+As versões e os resultados observados estão nas [evidências](evidencias/README.md).
+
+- [Relatório técnico em PDF](docs/relatorio.pdf)
+- [Relatório em Markdown](docs/relatorio.md)
+- [ZIP completo para entrega](entrega/trabalho-final-programacao-linux.zip)
+
 ## Arquitetura
 
 ```text
@@ -198,6 +206,18 @@ docs/                        Instalação, relatório e requisitos
 evidencias/                   Resultado preservado da validação em Linux
 entrega/                     ZIP final para envio
 ```
+
+Para gerar novamente o relatório a partir das evidências preservadas e montar
+o ZIP, com o ambiente virtual de ferramentas já preparado:
+
+```bash
+python scripts/gerar_relatorio.py
+python scripts/empacotar.py
+```
+
+O gerador mantém o texto técnico em `scripts/gerar_relatorio.py` e atualiza
+as duas versões do relatório. O empacotador inclui um manifesto SHA-256
+dos arquivos, verifica a integridade do ZIP e gera seu checksum externo.
 
 ## Limites do ambiente
 

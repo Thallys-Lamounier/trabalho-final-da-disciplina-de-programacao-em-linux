@@ -1,45 +1,44 @@
-# Requisitos do trabalho
+# Conferência dos requisitos da entrega
 
-O enunciado define **um serviço sorteado por dupla**. A relação abaixo serve
-para identificar o tema; não significa que os dez serviços serão entregues.
+**Tema escolhido:** 5 - Redis + API Python.  
+**Integrante informado:** THALLYS EDUARDO DIAS LAMOUNIER.
 
-| Tema | Serviço | Teste funcional exigido |
-| --- | --- | --- |
-| 1 | Nginx + site estático | Hospedar HTML e alterar o conteúdo por volume, sem reconstruir a imagem. |
-| 2 | PostgreSQL + pgAdmin | Criar tabela, inserir registros e consultar pelo pgAdmin. |
-| 3 | MySQL + Adminer | Criar banco e inserir, consultar e atualizar registros pelo Adminer. |
-| 4 | MongoDB + Mongo Express | Criar coleção e inserir, consultar e atualizar documentos. |
-| 5 | Redis + API Python | Armazenar e recuperar valores no Redis por uma API simples. |
-| 6 | FastAPI + PostgreSQL | Cadastrar e consultar registros do PostgreSQL por uma API. |
-| 7 | WordPress + MariaDB | Configurar site, publicar postagem e verificar persistência. |
-| 8 | Gitea | Criar repositório e realizar clone, commit e push. |
-| 9 | Prometheus + Grafana | Coletar métricas e criar dashboard com dois indicadores. |
-| 10 | RabbitMQ + Python | Implementar produtor e consumidor e comprovar entrega de mensagens. |
+| Requisito do enunciado | Implementação e evidência |
+| --- | --- |
+| Identificar integrante e serviço | Capa do relatório e início do README. |
+| Explicar o serviço e suas aplicações | Relatório, seções 1 e 2. |
+| Documentar instalação do Docker e Compose | `docs/instalacao-ubuntu.md` e relatório, seção 3. |
+| Comentar o Compose linha a linha | `docker-compose.yml` e relatório, seção 4. |
+| Armazenar e recuperar valores no Redis por API Python | `api/app.py`; testes de inserção, consulta e verificação por redis-cli. |
+| Documentar comandos de execução e testes | README e relatório, seções 5 e 6. |
+| Registrar o serviço funcionando | Capturas reais `01-antes.png`, `02-depois.png` e `03-mobile.png`. |
+| Comprovar comunicação entre serviços | PING e GET de dentro da API, DNS interno e leitura por redis-cli. |
+| Comprovar persistência depois da recriação | IDs diferentes dos dois containers, mesmo volume e mesmo valor consultado. |
+| Explicar dificuldades e soluções | Relatório, seção 9. |
+| Indicar referências | README e relatório, seção 11. |
+| Fornecer Dockerfile e código-fonte | `Dockerfile`, `api/`, `requirements.txt`. |
+| Fornecer configuração sem credenciais reais | `.env.example`; `.env` excluído do Git e do ZIP. |
+| Entregar um único ZIP com PDF e arquivos | `entrega/trabalho-final-programacao-linux.zip`. |
 
-## Critérios de conclusão
+## Resultado observado
 
-- [ ] Confirmar serviço sorteado e nomes dos integrantes.
-- [x] Documentar a instalação do Docker e do Docker Compose no Ubuntu.
-- [ ] Implementar o serviço e comentar cada linha funcional do `docker-compose.yml`.
-- [ ] Explicar serviços, redes, volumes, portas e variáveis utilizados.
-- [ ] Executar e registrar o teste funcional obrigatório.
-- [ ] Registrar comunicação entre serviços, quando houver mais de um.
-- [ ] Registrar persistência depois de recriar containers, quando aplicável.
-- [ ] Incluir capturas reais do serviço funcionando.
-- [ ] Descrever dificuldades realmente observadas e respectivas soluções.
-- [ ] Documentar início, teste, parada e remoção do ambiente.
-- [ ] Gerar e revisar o relatório técnico em PDF.
-- [ ] Empacotar os arquivos em um único ZIP, sem credenciais reais.
+31 de 31 verificações aprovadas na execução
+[46661550562 do GitHub Actions](https://github.com/Thallys-Lamounier/trabalho-final-da-disciplina-de-programacao-em-linux/actions/runs/46661550562),
+com fontes no commit `631e0a5156c34c23a9eab83e4e2bdf128c0f14bf`.
+Os arquivos de documentação e entrega foram acrescentados após essa validação;
+os arquivos da aplicação, Compose, Dockerfile, dependências e teste funcional
+correspondem à versão validada.
 
-## Evidências
+## Escopo da validação
 
-Cada evidência deve identificar o comando ou ação realizada, o ambiente,
-o resultado observado e sua relação com o requisito. Saídas esperadas devem
-ser identificadas como expectativas, nunca apresentadas como testes executados.
-Se a execução ocorrer em CI, registrar que foi realizada no GitHub Actions.
+A execução real ocorreu em Linux no GitHub Actions. No computador Windows
+utilizado para preparar o projeto, Docker e WSL não estavam instalados.
+O roteiro para Ubuntu é fornecido para reprodução. A persistência foi
+verificada com parada normal e recriação dos containers; não foi realizado
+teste de perda de disco, carga elevada ou recuperação de backup.
 
-## Origem dos requisitos
+## Origem
 
-Enunciado *Trabalho Prático - Fundamentos de Docker e Serviços com Docker Compose*,
-fornecido pelo professor Tiago Alves de Oliveira, CEFET-MG, Divinópolis.
+Enunciado fornecido: *Trabalho Prático - Fundamentos de Docker e Serviços com
+Docker Compose*, professor Tiago Alves de Oliveira, CEFET-MG, Divinópolis.
 Entrega informada: 02/12/2026; valor: 30 pontos.
