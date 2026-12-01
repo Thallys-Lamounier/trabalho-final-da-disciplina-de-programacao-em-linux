@@ -1,0 +1,4 @@
+# O teste HTTP usa a biblioteca padrão. Playwright é opcional para capturas.
+playwright==1.65.2
+# ReportLab é utilizado somente para gerar o relatório em PDF.
+reportlab==5.1.3

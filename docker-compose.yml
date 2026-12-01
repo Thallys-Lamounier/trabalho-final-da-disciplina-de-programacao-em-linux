@@ -1,0 +1,39 @@
+name: trabalho-pl # Prefixo dos recursos; o teste usa -p para isolar seu ambiente.
+services: # Agrupa os dois serviços da aplicação.
+  redis: # Nome utilizado pelo DNS interno do Docker.
+    image: redis:8-alpine@sha256:5af80107c1eeecb484a2269b80a26d12bfa6521787da4663bd9f19f60a163483 # Imagem oficial fixada.
+    command: ["redis-server", "--appendonly", "yes", "--appendfsync", "everysec"] # Habilita persistência AOF.
+    volumes: # Define os dados que sobrevivem à recriação.
+      - redis_data:/data # Monta o volume nomeado no diretório de dados do Redis.
+    networks: # Conecta o Redis à rede compartilhada pela API.
+      - backend # A porta 6379 não é publicada no host.
+    healthcheck: # Verifica se o serviço já aceita comandos.
+      test: ["CMD", "redis-cli", "ping"] # Espera uma resposta PONG.
+      interval: 3s # Intervalo entre verificações.
+      timeout: 2s # Tempo máximo de cada verificação.
+      retries: 10 # Quantidade de falhas antes de marcar como não saudável.
+      start_period: 5s # Tolerância inicial para a partida.
+    restart: unless-stopped # Reinicia após falhas, respeitando parada manual.
+  api: # Serviço HTTP implementado em Python.
+    build: . # Constrói a imagem com o Dockerfile deste diretório.
+    environment: # Configuração recebida pela aplicação.
+      REDIS_URL: redis://redis:6379/0 # Usa o nome do serviço e o banco lógico zero.
+    ports: # Publicação de porta somente na interface local do host.
+      - "127.0.0.1:${API_PORT:-8000}:8000" # Porta externa configurável; interna fixa.
+    depends_on: # Define a dependência de inicialização.
+      redis: # O banco precisa estar pronto antes da API.
+        condition: service_healthy # Aguarda o healthcheck do Redis.
+    networks: # Rede de comunicação com o banco.
+      - backend # Permite resolver o hostname redis.
+    healthcheck: # Verifica HTTP e a conexão da aplicação com o banco.
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"] # Exige HTTP 200.
+      interval: 5s # Intervalo das consultas de saúde.
+      timeout: 3s # Limite de execução da verificação.
+      retries: 10 # Tentativas até considerar o serviço indisponível.
+      start_period: 10s # Tolerância para a inicialização do Gunicorn.
+    restart: unless-stopped # Recupera o processo após encerramento inesperado.
+networks: # Declara a rede do projeto.
+  backend: # Nome lógico usado pelos serviços.
+    driver: bridge # Rede local do host Docker; não é uma rede pública.
+volumes: # Declara o armazenamento persistente.
+  redis_data: {} # Volume gerenciado pelo Docker, independente do container.

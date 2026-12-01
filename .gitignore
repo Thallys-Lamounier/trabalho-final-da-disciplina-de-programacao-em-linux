@@ -9,3 +9,5 @@ Thumbs.db
 node_modules/
 .pytest_cache/
 tmp/
+evidencias/ultima-execucao/
+dist/
