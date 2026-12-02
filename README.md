@@ -18,7 +18,6 @@ As versões e os resultados observados estão nas [evidências](evidencias/READM
 - [Projeto LaTeX para importar no Overleaf](entrega/relatorio-overleaf.zip)
 - [Fonte principal editável em LaTeX](relatorio-overleaf/main.tex)
 - [Relatório técnico em PDF, compilado do LaTeX](docs/relatorio.pdf)
-- [Síntese textual em Markdown](docs/relatorio.md)
 - [ZIP completo para entrega](entrega/trabalho-final-programacao-linux.zip)
 
 ## Arquitetura
@@ -200,12 +199,12 @@ docker-compose.yml           Serviços e comentários linha a linha
 Dockerfile                   Imagem da API, executada sem root
 .env.example                 Porta externa de exemplo
 requirements.txt             Dependências da aplicação fixadas
-requirements-tools.txt       Ferramentas opcionais de capturas e relatório
+requirements-tools.txt       Ferramenta opcional para capturas
 scripts/testar.py             Teste real e coleta de evidências
 scripts/gerar_relatorio.py    Compilação do relatório LaTeX
 scripts/empacotar.py          ZIP sem .env, .git e arquivos temporários
 relatorio-overleaf/           Fonte LaTeX e figuras
-docs/                        Instalação, PDF compilado e requisitos
+docs/                        Instalação e PDF compilado
 evidencias/                   Resultado preservado da validação em Linux
 entrega/                     ZIP final para envio
 ```
@@ -220,7 +219,7 @@ python scripts/empacotar.py
 
 O texto completo e editável fica em `relatorio-overleaf/main.tex`. O script
 compila esse arquivo com Tectonic ou latexmk/XeLaTeX e atualiza o PDF.
-A versão Markdown é uma síntese anterior, preservada como leitura complementar. O empacotador inclui um manifesto SHA-256
+O empacotador inclui um manifesto SHA-256
 dos arquivos, verifica a integridade do ZIP e gera seu checksum externo.
 
 ## Limites do ambiente
@@ -240,8 +239,6 @@ nem garantem recuperação após perda do disco do host.
 - [Cliente Redis para Python](https://redis.io/docs/latest/develop/clients/redis-py/)
 - [Persistência Redis](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/)
 - [Flask e Gunicorn](https://flask.palletsprojects.com/en/stable/deploying/gunicorn/)
-
-O tema foi escolhido entre as opções do enunciado, com autorização do integrante.
 
 ## Editar no Overleaf
 
