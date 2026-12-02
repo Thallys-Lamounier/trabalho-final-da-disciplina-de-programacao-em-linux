@@ -10,13 +10,13 @@ ROOT_FILES = [
     "README.md", "Dockerfile", "docker-compose.yml", ".env.example",
     ".dockerignore", ".gitignore", ".gitattributes", "requirements.txt", "requirements-tools.txt", "evidencias/README.md",
 ]
-DIRECTORIES = ["api", "scripts", "docs", "evidencias/validacao-2026-12-01", ".github", "relatorio-overleaf"]
+DIRECTORIES = ["api", "scripts", "docs", "evidencias/validacao-2026-12-01", ".github"]
 
 
 def main():
     # ZIP independente, com main.tex na raiz para importação no Overleaf.
     DESTINATION.parent.mkdir(exist_ok=True)
-    overleaf = ROOT / 'relatorio-overleaf'
+    overleaf = ROOT / 'docs' / 'overleaf'
     with zipfile.ZipFile(DESTINATION.parent / 'relatorio-overleaf.zip', 'w', compression=zipfile.ZIP_DEFLATED) as archive:
         for path in sorted(overleaf.rglob('*')):
             if path.is_file() and path.suffix not in ('.aux', '.log', '.out', '.toc', '.pdf'):

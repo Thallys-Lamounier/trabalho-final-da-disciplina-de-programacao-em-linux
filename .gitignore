@@ -13,12 +13,12 @@ evidencias/ultima-execucao/
 dist/
 
 # Arquivos auxiliares da compilação LaTeX
-relatorio-overleaf/*.aux
-relatorio-overleaf/*.log
-relatorio-overleaf/*.out
-relatorio-overleaf/*.toc
-relatorio-overleaf/*.xdv
-relatorio-overleaf/*.fls
-relatorio-overleaf/*.fdb_latexmk
-relatorio-overleaf/*.synctex.gz
-relatorio-overleaf/main.pdf
+docs/overleaf/*.aux
+docs/overleaf/*.log
+docs/overleaf/*.out
+docs/overleaf/*.toc
+docs/overleaf/*.xdv
+docs/overleaf/*.fls
+docs/overleaf/*.fdb_latexmk
+docs/overleaf/*.synctex.gz
+docs/overleaf/main.pdf

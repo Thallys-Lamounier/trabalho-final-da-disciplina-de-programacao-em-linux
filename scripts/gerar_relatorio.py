@@ -5,7 +5,7 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / 'relatorio-overleaf'
+SOURCE = ROOT / 'docs' / 'overleaf'
 
 def main():
     with tempfile.TemporaryDirectory(prefix='relatorio-pl-') as directory:
