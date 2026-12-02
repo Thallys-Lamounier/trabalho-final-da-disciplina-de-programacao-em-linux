@@ -15,8 +15,10 @@ persistência em volume, testes de integração e documentação técnica.
 [GitHub Actions](https://github.com/Thallys-Lamounier/trabalho-final-da-disciplina-de-programacao-em-linux/actions/runs/46661550562).
 As versões e os resultados observados estão nas [evidências](evidencias/README.md).
 
-- [Relatório técnico em PDF](docs/relatorio.pdf)
-- [Relatório em Markdown](docs/relatorio.md)
+- [Projeto LaTeX para importar no Overleaf](entrega/relatorio-overleaf.zip)
+- [Fonte principal editável em LaTeX](relatorio-overleaf/main.tex)
+- [Relatório técnico em PDF, compilado do LaTeX](docs/relatorio.pdf)
+- [Síntese textual em Markdown](docs/relatorio.md)
 - [ZIP completo para entrega](entrega/trabalho-final-programacao-linux.zip)
 
 ## Arquitetura
@@ -60,7 +62,7 @@ docker compose up -d --build --wait
 docker compose ps
 ```
 
-O repositório é privado: o clone exige autenticação de uma conta com acesso.
+O repositório é público e pode ser clonado sem autenticação.
 Também é possível extrair o ZIP de entrega e executar os quatro últimos
 comandos dentro da pasta extraída, sem usar Git.
 
@@ -200,23 +202,25 @@ Dockerfile                   Imagem da API, executada sem root
 requirements.txt             Dependências da aplicação fixadas
 requirements-tools.txt       Ferramentas opcionais de capturas e relatório
 scripts/testar.py             Teste real e coleta de evidências
-scripts/gerar_relatorio.py    Geração do relatório técnico
+scripts/gerar_relatorio.py    Compilação do relatório LaTeX
 scripts/empacotar.py          ZIP sem .env, .git e arquivos temporários
-docs/                        Instalação, relatório e requisitos
+relatorio-overleaf/           Fonte LaTeX, figuras e apêndices
+docs/                        Instalação, PDF compilado e requisitos
 evidencias/                   Resultado preservado da validação em Linux
 entrega/                     ZIP final para envio
 ```
 
 Para gerar novamente o relatório a partir das evidências preservadas e montar
-o ZIP, com o ambiente virtual de ferramentas já preparado:
+o ZIP, com Tectonic ou latexmk/XeLaTeX instalado para a compilação local:
 
 ```bash
 python scripts/gerar_relatorio.py
 python scripts/empacotar.py
 ```
 
-O gerador mantém o texto técnico em `scripts/gerar_relatorio.py` e atualiza
-as duas versões do relatório. O empacotador inclui um manifesto SHA-256
+O texto completo e editável fica em `relatorio-overleaf/main.tex`. O script
+compila esse arquivo com Tectonic ou latexmk/XeLaTeX e atualiza o PDF.
+A versão Markdown é uma síntese anterior, preservada como leitura complementar. O empacotador inclui um manifesto SHA-256
 dos arquivos, verifica a integridade do ZIP e gera seu checksum externo.
 
 ## Limites do ambiente
@@ -238,3 +242,15 @@ nem garantem recuperação após perda do disco do host.
 - [Flask e Gunicorn](https://flask.palletsprojects.com/en/stable/deploying/gunicorn/)
 
 O tema foi escolhido entre as opções do enunciado, com autorização do integrante.
+
+## Editar no Overleaf
+
+1. Baixe `entrega/relatorio-overleaf.zip`.
+2. No Overleaf, escolha **New project → Existing project (.zip)** e importe o arquivo.
+3. Selecione **XeLaTeX** como compilador e **main.tex** como documento principal.
+4. Clique em **Recompile**. O projeto inclui as figuras e os códigos citados.
+
+O ZIP coloca `main.tex` na raiz e não depende de caminhos do computador.
+O PDF entregue foi compilado a partir desse projeto LaTeX. A validação local
+utiliza Tectonic, que emprega o mecanismo XeTeX; o projeto não foi enviado
+automaticamente para uma conta do Overleaf.

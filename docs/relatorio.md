@@ -228,7 +228,7 @@ python scripts/testar.py --capturas
 
 [Abrir a execução registrada no GitHub Actions](https://github.com/Thallys-Lamounier/trabalho-final-da-disciplina-de-programacao-em-linux/actions/runs/46661550562)
 
-O repositório é privado; o link exige acesso autorizado. O JSON completo, o log e os PNGs estão incluídos no ZIP, permitindo conferir os resultados sem depender da retenção temporária do artefato do GitHub.
+O repositório é público e os fontes podem ser consultados sem autorização individual. O JSON completo, o log e os PNGs estão incluídos no ZIP, permitindo conferir os resultados sem depender da retenção temporária do artefato do GitHub.
 
 ## 7. Evidências do funcionamento
 

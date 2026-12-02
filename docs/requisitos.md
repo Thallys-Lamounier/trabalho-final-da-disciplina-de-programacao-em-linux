@@ -14,8 +14,8 @@
 | Registrar o serviço funcionando | Capturas reais `01-antes.png`, `02-depois.png` e `03-mobile.png`. |
 | Comprovar comunicação entre serviços | PING e GET de dentro da API, DNS interno e leitura por redis-cli. |
 | Comprovar persistência depois da recriação | IDs diferentes dos dois containers, mesmo volume e mesmo valor consultado. |
-| Explicar dificuldades e soluções | Relatório, seção 9. |
-| Indicar referências | README e relatório, seção 11. |
+| Explicar dificuldades e soluções | Relatório LaTeX, seção 13. |
+| Indicar referências | README e relatório LaTeX, seção 15. |
 | Fornecer Dockerfile e código-fonte | `Dockerfile`, `api/`, `requirements.txt`. |
 | Fornecer configuração sem credenciais reais | `.env.example`; `.env` excluído do Git e do ZIP. |
 | Entregar um único ZIP com PDF e arquivos | `entrega/trabalho-final-programacao-linux.zip`. |
@@ -42,3 +42,11 @@ teste de perda de disco, carga elevada ou recuperação de backup.
 Enunciado fornecido: *Trabalho Prático - Fundamentos de Docker e Serviços com
 Docker Compose*, professor Tiago Alves de Oliveira, CEFET-MG, Divinópolis.
 Entrega informada: 02/12/2026; valor: 30 pontos.
+
+## Relatório em LaTeX e acesso público
+
+O repositório foi tornado público. O relatório completo é editado em
+`relatorio-overleaf/main.tex`; o PDF é compilado desse arquivo.
+`entrega/relatorio-overleaf.zip` contém um projeto independente para importar
+no Overleaf usando XeLaTeX. A ampliação textual e os apêndices preservam
+as evidências históricas de 31/31 verificações da aplicação.

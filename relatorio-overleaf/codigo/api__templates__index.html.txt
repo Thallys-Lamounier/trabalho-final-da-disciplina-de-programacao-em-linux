@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laboratório Redis | Programação em Linux</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">CEFET-MG · ENGENHARIA DE COMPUTAÇÃO · TEMA 05</p>
+      <h1>Laboratório Redis</h1>
+      <p class="subtitle">Armazene e consulte valores em uma API Python com Docker Compose.</p>
+      <p class="author">THALLYS EDUARDO DIAS LAMOUNIER</p>
+    </header>
+    <section class="connection" aria-label="Conexão entre serviços">
+      <span>Navegador</span><b aria-hidden="true">→</b><span>API Python</span>
+      <b aria-hidden="true">→</b><span>Redis + volume</span>
+      <output id="health" aria-live="polite">Verificando conexão…</output>
+    </section>
+    <div class="grid">
+      <section class="card">
+        <p class="eyebrow">01 / EXPERIMENTE</p>
+        <h2>Um valor, uma chave</h2>
+        <form id="editor">
+          <label for="chave">Chave</label>
+          <input id="chave" name="chave" value="disciplina" maxlength="64" required
+                 pattern="[A-Za-z0-9_-]{1,64}" autocomplete="off">
+          <p class="hint">Letras sem acento, números, hífen e sublinhado.</p>
+          <label for="valor">Valor</label>
+          <textarea id="valor" name="valor" maxlength="4096" rows="4">Programação em Linux</textarea>
+          <div class="buttons">
+            <button type="submit">Salvar valor</button>
+            <button type="button" id="consultar" class="secondary">Consultar</button>
+            <button type="button" id="excluir" class="secondary danger">Excluir</button>
+          </div>
+        </form>
+      </section>
+      <section class="card result" aria-label="Resposta da API">
+        <p class="eyebrow">02 / OBSERVE</p>
+        <h2>Resposta da API</h2>
+        <p id="request-line">Envie uma operação para ver o resultado.</p>
+        <pre id="response" aria-live="polite">Aguardando uma operação.</pre>
+        <p class="hint">A resposta vem do serviço em execução. Os valores são lidos e gravados no Redis.</p>
+      </section>
+    </div>
+    <footer>
+      <p><strong>Persistência:</strong> os dados ficam no volume <code>redis_data</code>, com AOF habilitado.</p>
+      <p>Use <code>docker compose down</code> e depois <code>docker compose up -d</code> para recriar os containers. Consulte a mesma chave.</p>
+      <p class="hint">Ambiente didático local · API sem autenticação · Porta publicada somente em 127.0.0.1</p>
+    </footer>
+  </main>
+</body>
+</html>
