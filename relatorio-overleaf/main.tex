@@ -1,9 +1,9 @@
 % !TeX program = xelatex
-\documentclass[12pt,a4paper]{article}
+\documentclass[11pt,a4paper]{article}
 \usepackage[margin=2.4cm]{geometry}
 \usepackage{fontspec}
 \usepackage[brazil]{babel}
-\usepackage{graphicx,xcolor,booktabs,longtable,array,fvextra}
+\usepackage{float}\usepackage{graphicx,xcolor,booktabs,longtable,array,fvextra}
 \usepackage{setspace,fancyhdr}
 \usepackage{xurl}
 \usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal]{hyperref}
@@ -36,13 +36,8 @@
 \vspace{0.7cm} Professor: Tiago Alves de Oliveira
 \vfill Divinópolis\\2 de dezembro de 2026\\Entrega: 2 de dezembro de 2026
 \end{titlepage}\hypersetup{pageanchor=true}
-\section*{Resumo}
-\addcontentsline{toc}{section}{Resumo}
-Este relatório descreve a implementação e a validação de uma API HTTP em Python integrada ao Redis por meio de Docker Compose. O ambiente possui dois serviços, uma rede de comunicação e um volume persistente. São apresentados a instalação no Ubuntu, o arquivo Compose comentado linha a linha, o contrato da API, a construção da imagem e os procedimentos operacionais. A validação foi executada em um runner Linux do GitHub Actions e aprovou 31 verificações, incluindo gravação, consulta, atualização, exclusão, tratamento de erros, indisponibilidade controlada e recuperação de dados após recriação dos containers. Capturas reais, logs e identificadores dos containers sustentam os resultados. A análise também explicita limites de segurança, durabilidade e cobertura dos testes. O código-fonte necessário à reprodução acompanha a entrega e é reproduzido nos apêndices.
-\par\noindent\textbf{Palavras-chave:} Docker; Docker Compose; Redis; Python; persistência; containers.
-\clearpage\begingroup\small\setstretch{1}\setlength{\parskip}{0pt}\makeatletter\renewcommand{\l@section}{\@dottedtocline{1}{0em}{2.5em}}\makeatother\tableofcontents\endgroup\clearpage
 \section{Objetivo e fundamentos}
-O trabalho implementa um ambiente reprodutível com Docker Compose para armazenar e consultar valores por uma API Python integrada ao Redis. O tema 5 foi escolhido entre os serviços disponíveis no enunciado. Além do requisito funcional principal, a solução demonstra atualização, exclusão, tratamento de erros, comunicação entre containers e persistência após sua recriação.
+Este trabalho apresenta uma API em Python que grava e consulta valores no Redis. A proposta é mostrar, na prática, como o Docker Compose organiza os serviços e como os dados podem ser preservados quando os containers são recriados. O projeto corresponde ao tema 5 do enunciado.
 
 Redis é um servidor de estruturas de dados que mantém o conjunto de trabalho em memória e pode registrar alterações em disco. É utilizado, por exemplo, em cache, sessões e contadores. Neste projeto, cada registro é um par chave/valor do tipo texto. A chave recebida pela API ganha o prefixo pl:, permitindo identificar os dados do laboratório.
 
@@ -101,14 +96,14 @@ sudo docker run --rm hello-world
 \end{Verbatim}
 A chave GPG permite conferir a assinatura dos pacotes. O arquivo docker.sources configura o repositório oficial para a versão e a arquitetura da máquina. O Engine gerencia os containers; o plugin Compose interpreta a definição dos serviços. Se o daemon estiver parado, use sudo systemctl start docker.
 
-\subsection{Permissões e ambiente efetivamente utilizado}
+\subsection{Permissões e verificação}
 É possível manter sudo nos comandos Docker. A inclusão no grupo docker é opcional e concede privilégios equivalentes aos de administrador. Em uma máquina apropriada para isso, os comandos são:
 
 \begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\footnotesize]
 sudo usermod -aG docker "$USER"
 newgrp docker
 \end{Verbatim}
-A validação deste trabalho ocorreu no Ubuntu do GitHub Actions, onde o Docker já estava instalado. Foram consultadas as versões e executado o container hello-world. O roteiro acima é a instrução de reprodução em uma instalação limpa, e não um registro de instalação manual no computador Windows utilizado para preparar os arquivos.
+Os testes foram executados no Ubuntu do GitHub Actions. As versões utilizadas estão registradas abaixo.
 
 \begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\footnotesize]
 Docker version 28.0.4, build b8034c0
@@ -116,7 +111,7 @@ Docker Compose version v2.38.2
 Servidor: 28.0.4 / Ubuntu 24.04.5 LTS / x86_64
 \end{Verbatim}
 \section{Docker Compose comentado}
-O arquivo docker-compose.yml abaixo é o mesmo utilizado nos testes. Cada linha funcional possui um comentário. A numeração serve apenas à leitura no relatório; o arquivo executável no repositório não contém essa numeração.
+O arquivo docker-compose.yml reúne as configurações dos dois serviços. Os comentários explicam a função de cada linha.
 
 \subsection{Projeto, Redis e persistência}
 \begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\footnotesize]
@@ -250,7 +245,7 @@ O repositório é público e os fontes podem ser consultados sem autorização i
 
 \section{Evidências do funcionamento}
 \subsection{Consulta antes da recriação}
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{figuras/01-antes.png}
 \caption{Captura real feita pelo Chromium/Playwright no runner Linux, após gravar e consultar a chave disciplina. A interface exibe HTTP 200 e PONG.}
@@ -271,7 +266,7 @@ Conexão verificada de dentro do container api:
 O endereço IP registrado é dinâmico. A configuração não depende dele: a aplicação utiliza o nome redis, que é resolvido pela rede do Compose.
 
 \subsection{Persistência depois da recriação}
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{figuras/02-depois.png}
 \caption{Nova consulta real após down e up. O valor armazenado continua disponível, embora os containers anteriores tenham sido removidos.}
@@ -294,117 +289,13 @@ pl-teste-1a04c6e9b4c1_redis_data
 A captura sozinha não comprovaria persistência. A conclusão se apoia também na comparação programática dos IDs, na inspeção do volume e na igualdade do valor retornado após a nova inicialização. O log registra a presença dos arquivos em /data/appendonlydir.
 
 \section{Resultado dos testes}
-Foram aprovadas 31 verificações. A tabela transcreve os nomes e resultados do arquivo resultado.json da execução identificada na seção 6.
+As 31 verificações passaram. Os testes confirmaram a gravação, a consulta, a atualização e a exclusão de valores, incluindo textos com acentos e valores vazios. Também foram conferidos os retornos para chaves inexistentes, JSON inválido, dados fora dos limites e métodos HTTP não permitidos.
 
-\begingroup\small
-\begin{longtable}{>{\raggedright\arraybackslash}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.69\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}}
-\toprule
-Nº & Verificação & Resultado \\
-\midrule\endhead
-1 & Projeto de teste começa sem containers & PASS \\
-2 & Healthcheck HTTP confirma PONG & PASS \\
-3 & Inserção de valor Unicode & PASS \\
-4 & Consulta recupera valor gravado & PASS \\
-5 & Atualização de chave existente & PASS \\
-6 & Redis CLI confirma o dado da API & PASS \\
-7 & API se comunica com Redis pelo DNS interno & PASS \\
-8 & AOF está habilitado & PASS \\
-9 & Interface sem rolagem horizontal: 01-antes.png & PASS \\
-10 & Chave ausente retorna 404 & PASS \\
-11 & Chave inválida retorna 400 & PASS \\
-12 & JSON malformado retorna 400 & PASS \\
-13 & Objeto sem valor retorna 400 & PASS \\
-14 & Valor numérico retorna 400 & PASS \\
-15 & Valor acima de 4096 caracteres retorna 400 & PASS \\
-16 & Corpo acima de 32 KiB retorna 413 & PASS \\
-17 & Método não permitido retorna 405 & PASS \\
-18 & String vazia pode ser armazenada & PASS \\
-19 & String vazia não é confundida com ausência & PASS \\
-20 & Exclusão retorna 204 & PASS \\
-21 & Chave excluída retorna 404 & PASS \\
-22 & Excluir chave ausente retorna 404 & PASS \\
-23 & Health retorna 503 com Redis parado & PASS \\
-24 & Consulta retorna 503 com Redis parado & PASS \\
-25 & API recupera conexão após retorno do Redis & PASS \\
-26 & Containers foram removidos & PASS \\
-27 & Container api foi efetivamente recriado & PASS \\
-28 & Container redis foi efetivamente recriado & PASS \\
-29 & Valor persiste após recriação completa & PASS \\
-30 & Mesmo volume reutilizado & PASS \\
-31 & Interface sem rolagem horizontal: 02-depois.png & PASS \\
-\bottomrule
-\end{longtable}
-\endgroup
-Os testes de largura usam viewport de 390 pixels. O PNG 03-mobile.png complementa as duas capturas inseridas no relatório e está disponível na pasta de evidências.
+Com o Redis parado, a API respondeu 503. Depois que o banco voltou, a conexão foi recuperada. Na etapa de persistência, os dois containers foram removidos e recriados, e o valor continuou disponível no mesmo volume. A interface também foi verificada em uma tela de 390 pixels, sem rolagem horizontal.
 
+O arquivo resultado.json contém cada comparação, e execucao.log registra os comandos e suas saídas. Esses arquivos acompanham a entrega.
 
-\section{Análise detalhada da implementação}
-\subsection{Caminho percorrido por uma requisição}
-O cliente inicia uma conexão HTTP com a porta publicada no host. O encaminhamento do Docker entrega a requisição à porta 8000 do container da API. Um worker do Gunicorn recebe a conexão e chama a aplicação Flask. O roteador seleciona a função associada ao método e ao caminho. Antes de acessar o banco, a aplicação valida a chave e, nas escritas, o corpo JSON. Apenas os dados aceitos chegam ao cliente redis-py.
-
-O cliente Redis abre uma conexão TCP com o serviço identificado pelo nome \texttt{redis}, na porta 6379. O Docker resolve esse nome dentro da rede do projeto. O servidor executa o comando e devolve a resposta. A aplicação transforma essa resposta em JSON e define o código HTTP apropriado. Essa separação permite observar cada camada: status HTTP no cliente, logs no Gunicorn, resolução de nomes na API e conteúdo no redis-cli.
-
-\subsection{Organização do código Python}
-O objeto Flask concentra a configuração HTTP, incluindo o limite de 32 KiB para o corpo das requisições. O cliente Redis usa respostas decodificadas como texto, evitando que o programa precise converter manualmente objetos bytes a cada consulta. A URL de conexão vem da variável REDIS\_URL e possui um valor padrão compatível com a rede do Compose. Os timeouts de conexão e leitura são de dois segundos. A política de repetição automática está desabilitada para que uma indisponibilidade controlada seja rapidamente traduzida em erro HTTP.
-
-A função de saúde chama PING antes de responder. Portanto, um HTTP 200 nesse endpoint demonstra que a aplicação alcançou o Redis naquele instante. Essa observação não é uma promessa de disponibilidade contínua: uma falha pode ocorrer imediatamente depois. A função principal aceita GET, PUT e DELETE. Um único ponto valida o formato das chaves, reduzindo diferenças de comportamento entre operações.
-
-\subsection{Inserção, atualização e consistência}
-PUT exige um objeto JSON com exatamente o campo \texttt{valor}. O tipo precisa ser string e o limite é contado em caracteres Python. Um valor vazio é aceito, porque ausência e string vazia são estados distintos. O comando SET grava a chave com o prefixo \texttt{pl:} e substitui seu conteúdo de forma atômica. Por essa razão, a mesma operação atende à criação e à atualização, e a API sempre responde 200 quando a gravação é concluída.
-
-Não há uma consulta prévia para decidir entre 200 e 201. Essa decisão evita um intervalo entre verificar existência e efetuar a escrita, durante o qual outra requisição poderia alterar a chave. Se dois clientes gravarem a mesma chave, prevalecerá a última escrita processada pelo Redis. O projeto não oferece controle otimista de versão, transações envolvendo múltiplas chaves ou prevenção de atualizações perdidas entre usuários. Essa limitação é coerente com o escopo de um serviço didático de chave/valor.
-
-\subsection{Consulta, exclusão e semântica de erro}
-GET usa o retorno de Redis para distinguir uma chave ausente de uma chave cujo valor é vazio. A condição correta é testar se o retorno é None; testar apenas o valor lógico descartaria equivocadamente a string vazia. A exclusão usa a quantidade de chaves removidas por DEL: zero resulta em 404, enquanto uma remoção bem-sucedida resulta em 204 sem corpo. A repetição de DELETE preserva o estado final de ausência, mesmo que o código HTTP da segunda chamada seja diferente.
-
-O tratamento de RedisError retorna 503 para falhas de conexão ou operação no banco. Assim, indisponibilidade não é confundida com um resultado 404. O tratamento de exceções HTTP mantém erros de protocolo em JSON. JSON inválido, objeto sem o campo esperado, tipo numérico e valores excessivamente longos são recusados antes da escrita. O limite global de tamanho restringe a quantidade de dados que o Flask processa por requisição.
-
-\subsection{Interface de demonstração}
-A interface é servida pelo próprio Flask e usa fetch para consumir a mesma API testada pelo script. O JavaScript desabilita os botões enquanto aguarda a operação, apresenta o método, o caminho e o status retornado, e atualiza o indicador de saúde ao final. O texto retornado é inserido com textContent, de modo que valores armazenados não sejam interpretados como HTML. A interface apresenta rótulos explícitos, foco visível e região de resposta com aria-live. O layout muda para uma coluna em telas estreitas.
-
-O teste de navegador verifica a consulta e a ausência de rolagem horizontal em 390 pixels. Essas verificações são limitadas: não constituem uma auditoria completa de acessibilidade nem demonstram compatibilidade com todos os navegadores. As capturas registradas foram produzidas por Chromium na execução identificada neste relatório.
-
-\section{Docker, armazenamento e reprodutibilidade em profundidade}
-\subsection{Imagem, container e volume}
-Uma imagem é o conjunto de camadas usado para criar um container. A execução acrescenta uma camada gravável que acompanha o ciclo de vida daquele container. Armazenar os dados somente nessa camada faria com que a remoção do container eliminasse o estado associado. O volume nomeado é um recurso separado, montado no diretório de trabalho dos dados do Redis. A recriação mantém a referência ao mesmo volume quando o nome do projeto e a configuração são preservados.
-
-O nome lógico \texttt{redis\_data} recebe um prefixo de projeto. Por isso o teste usa um nome diferente do ambiente manual: o volume de teste não é o volume do laboratório iniciado pelo usuário. Alterar o nome do projeto pode fazer o Compose criar outro volume, dando a impressão de perda de dados mesmo quando o volume antigo continua existente. O teste registra o nome concreto do recurso para tornar essa associação verificável.
-
-\subsection{AOF e limites da evidência de persistência}
-O Redis utiliza memória para atender às operações e, nesta configuração, registra escritas com AOF. O diretório appendonlydir contém os arquivos gerenciados por esse mecanismo. O uso de um volume fornece a continuidade do armazenamento entre containers; AOF fornece o mecanismo de reconstrução do estado do Redis a partir desses arquivos. São responsabilidades complementares. Apenas criar um volume não demonstra que a aplicação grava seus dados nele.
-
-A verificação de CONFIG GET appendonly, a inspeção da montagem, a presença dos arquivos e a recuperação do valor depois da recriação compõem a evidência apresentada. A política everysec estabelece uma relação entre desempenho e durabilidade: sincronizar a cada operação teria custo diferente, enquanto depender somente do sistema operacional aumentaria a exposição a perda de escritas recentes. Não foram executados ensaios de desligamento abrupto, corrupção ou perda do dispositivo de armazenamento.
-
-\subsection{Rede e publicação de portas}
-O serviço Redis não tem uma porta publicada. A API o alcança pela rede bridge do projeto. A rede bridge não deve ser confundida com uma política absoluta de isolamento: containers ligados a ela podem se comunicar, e a configuração não declara uma rede internal. Na interface do host, a API é publicada em 127.0.0.1, impedindo acesso direto pela interface externa nessa configuração. A mudança desse endereço para 0.0.0.0 ampliaria a superfície de acesso e exigiria uma revisão do modelo de segurança.
-
-\subsection{Construção e execução da API}
-O Dockerfile copia primeiro a lista de dependências para permitir que a instalação seja reutilizada quando apenas os arquivos da aplicação mudarem. O contexto é limitado pelo dockerignore, reduzindo o risco de incluir dados locais desnecessários na imagem. A aplicação roda como appuser, com UID 10001, e utiliza uma porta não privilegiada. PYTHONDONTWRITEBYTECODE evita arquivos de bytecode e PYTHONUNBUFFERED facilita acompanhar mensagens nos logs. A instrução EXPOSE documenta a porta interna; a publicação efetiva é feita pelo Compose.
-
-As imagens de base são identificadas por digest. As dependências diretas e transitivas da aplicação possuem versões explícitas. Esses mecanismos estabilizam os componentes usados, mas não significam que todos os metadados binários de uma construção serão idênticos, nem dispensam atualizações futuras. A arquitetura e as versões realmente executadas ficam registradas no resultado dos testes. O usuário deve avaliar atualizações de segurança e repetir a validação antes de adotar novos componentes.
-
-\section{Procedimento operacional e diagnóstico}
-\subsection{Reprodução a partir de uma pasta limpa}
-Instale o Docker Engine e o plugin Compose conforme o roteiro apresentado. Baixe o ZIP de entrega e extraia seu diretório principal, ou clone o repositório público. Entre no diretório que contém docker-compose.yml. Copie o exemplo de variáveis se desejar personalizar a porta. Valide a configuração, construa a imagem e aguarde os healthchecks. Verifique o estado dos dois serviços antes de abrir o navegador. O teste funcional não depende do editor VS Code nem de uma conta do Overleaf.
-
-Para repetir a prova de persistência manualmente, salve um valor identificável, consulte-o e registre os IDs. Execute down sem remover os volumes. Recrie os serviços e consulte a mesma chave. Guarde os novos IDs e o resultado HTTP. O comando down com a opção volumes pertence ao descarte final, porque elimina justamente o recurso cuja preservação está sendo investigada.
-
-\subsection{Problemas previsíveis e interpretação}
-As situações deste parágrafo são orientações de diagnóstico, e não falhas observadas na execução registrada. Se a conexão ao daemon for recusada, verifique o serviço Docker e as permissões do usuário. Se uma porta estiver ocupada, altere API\_PORT e atualize a URL usada pelo cliente. Se o Redis estiver indisponível, consulte seu estado e os logs antes de repetir a chamada. Se houver erro de resolução de nomes, confira se os serviços participam da mesma rede e se REDIS\_URL usa o nome redis. Se uma nova execução parecer vazia, confira o projeto e o volume selecionados antes de apagar qualquer recurso.
-
-\subsection{Leitura dos resultados automatizados}
-O script encerra com código zero apenas quando a sequência de verificações é aprovada e o descarte do ambiente temporário é concluído. O resultado JSON contém o valor observado e o esperado de cada comparação. O log mantém a saída dos comandos. Uma falha interrompe a sequência principal, registra a exceção e ainda tenta recolher logs e limpar o projeto temporário. Por isso o total de verificações em uma execução com falha pode ser menor que o da execução aprovada.
-
-As 31 verificações representam um conjunto de cenários funcionais. Não são uma estimativa estatística de confiabilidade, nem uma medição de desempenho. Foram observadas operações básicas, validações de entrada, recuperação de conexão, recriação e consulta após persistência. Concorrência intensa, limites de memória, políticas de expiração, replicação, autenticação, TLS e backups não fazem parte dos recursos implementados.
-
-\section{Organização da entrega e edição em LaTeX}
-O arquivo main.tex é a fonte principal do relatório. A pasta figuras contém as capturas originais, e codigo reúne cópias dos fontes usados nos apêndices. O pacote para Overleaf coloca main.tex na raiz. Após importar o ZIP como projeto existente, deve-se selecionar XeLaTeX e recompilar. O projeto utiliza fontes distribuídas com o ambiente TeX e não requer arquivos de fontes do computador Windows.
-
-O PDF disponibilizado junto ao trabalho foi compilado a partir deste projeto. O relatório continua editável: títulos, parágrafos, tabelas e referências são elementos LaTeX. Os registros de execução mantêm seu SHA e sua URL originais; editar a redação não altera o resultado histórico dos testes. Para apresentar uma nova execução, deve-se atualizar os registros e as figuras de maneira consistente, preservando a distinção entre resultados observados e expectativas.
 \section{Dificuldades e soluções}
-\subsection{Ambiente local sem Docker e WSL}
-Na preparação dos arquivos, o computador Windows não possuía Docker instalado nem uma distribuição Linux via WSL. A execução foi transferida para um runner Ubuntu 24.04 do GitHub Actions. O relatório identifica esse ambiente, e o workflow preserva os comandos e artefatos da execução. Isso permitiu verificar os serviços reais e registrar a origem dos resultados.
-
 \subsection{Reprodução a partir do ZIP}
 A revisão do script identificou que a coleta do SHA dependia de um clone Git. O código foi ajustado para aceitar também uma pasta extraída do ZIP: o SHA é usado quando disponível e a ausência de metadados Git não impede os testes. As evidências de entrega continuam vinculadas ao commit executado no GitHub Actions.
 
@@ -412,7 +303,7 @@ A revisão do script identificou que a coleta do SHA dependia de um clone Git. O
 O teste interrompeu o Redis de forma deliberada. /health e a consulta de valores retornaram 503; após a retomada, a API voltou a responder 200. Essa é uma condição induzida pelo teste, e não um incidente externo. Timeouts e tratamento de RedisError evitam que a falha seja apresentada como uma consulta bem-sucedida ou como uma chave inexistente.
 
 \section{Conclusão e limites}
-O ambiente atendeu ao objetivo do tema: uma API Python armazenou e recuperou valores em um Redis real. O Compose reuniu construção, rede, portas, configuração, disponibilidade inicial e persistência. As evidências mostram comunicação entre serviços e recuperação do valor após recriar os dois containers, com o mesmo volume nomeado.
+Os testes mostraram que a API grava e recupera os valores corretamente. O principal resultado foi consultar o mesmo dado depois de remover e recriar os dois containers. Isso demonstra o papel do volume na preservação dos dados e a importância de separar o armazenamento do ciclo de vida da aplicação.
 
 O foco é didático. A solução não oferece autenticação HTTP, TLS, alta disponibilidade ou backup. A API é publicada somente na interface local e o banco não publica porta, mas essas medidas não tornam o projeto pronto para produção. O teste de persistência envolve parada normal; não foi realizado teste de carga, corrupção de dados ou perda física do disco.
 
@@ -426,35 +317,4 @@ Enunciado fornecido pelo professor Tiago Alves de Oliveira: Trabalho Prático - 
 \noindent\href{https://redis.io/docs/latest/develop/clients/redis-py/}{Redis - Cliente redis-py}.\par
 \noindent\href{https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/}{Redis - Persistência AOF}.\par
 \noindent\href{https://flask.palletsprojects.com/en/stable/deploying/gunicorn/}{Flask - Execução com Gunicorn}.\par
-\clearpage\appendix
-\section{API Python}
-Fonte: api/app.py. A listagem corresponde ao arquivo incluído no projeto.
-\VerbatimInput[breaklines=true,breakanywhere=true,fontsize=\scriptsize,numbers=left,numbersep=5pt]{codigo/api__app.py.txt}
-\section{Construção da imagem}
-Fonte: Dockerfile. A listagem corresponde ao arquivo incluído no projeto.
-\VerbatimInput[breaklines=true,breakanywhere=true,fontsize=\scriptsize,numbers=left,numbersep=5pt]{codigo/Dockerfile.txt}
-\section{Configuração completa do Compose}
-Fonte: docker-compose.yml. A listagem corresponde ao arquivo incluído no projeto.
-\VerbatimInput[breaklines=true,breakanywhere=true,fontsize=\scriptsize,numbers=left,numbersep=5pt]{codigo/docker-compose.yml.txt}
-\section{Dependências da aplicação}
-Fonte: requirements.txt. A listagem corresponde ao arquivo incluído no projeto.
-\VerbatimInput[breaklines=true,breakanywhere=true,fontsize=\scriptsize,numbers=left,numbersep=5pt]{codigo/requirements.txt.txt}
-\section{Configuração de exemplo}
-Fonte: .env.example. A listagem corresponde ao arquivo incluído no projeto.
-\VerbatimInput[breaklines=true,breakanywhere=true,fontsize=\scriptsize,numbers=left,numbersep=5pt]{codigo/env.example.txt}
-\section{Teste funcional e coleta de evidências}
-Fonte: scripts/testar.py. A listagem corresponde ao arquivo incluído no projeto.
-\VerbatimInput[breaklines=true,breakanywhere=true,fontsize=\scriptsize,numbers=left,numbersep=5pt]{codigo/scripts__testar.py.txt}
-\section{Interface HTML}
-Fonte: api/templates/index.html. A listagem corresponde ao arquivo incluído no projeto.
-\VerbatimInput[breaklines=true,breakanywhere=true,fontsize=\scriptsize,numbers=left,numbersep=5pt]{codigo/api__templates__index.html.txt}
-\section{Cliente JavaScript}
-Fonte: api/static/app.js. A listagem corresponde ao arquivo incluído no projeto.
-\VerbatimInput[breaklines=true,breakanywhere=true,fontsize=\scriptsize,numbers=left,numbersep=5pt]{codigo/api__static__app.js.txt}
-\section{Estilos e adaptação de layout}
-Fonte: api/static/style.css. A listagem corresponde ao arquivo incluído no projeto.
-\VerbatimInput[breaklines=true,breakanywhere=true,fontsize=\scriptsize,numbers=left,numbersep=5pt]{codigo/api__static__style.css.txt}
-\section{Automação no GitHub Actions}
-Fonte: .github/workflows/validar.yml. A listagem corresponde ao arquivo incluído no projeto.
-\VerbatimInput[breaklines=true,breakanywhere=true,fontsize=\scriptsize,numbers=left,numbersep=5pt]{codigo/github__workflows__validar.yml.txt}
 \end{document}

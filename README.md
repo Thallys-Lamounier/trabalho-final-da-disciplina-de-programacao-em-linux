@@ -204,7 +204,7 @@ requirements-tools.txt       Ferramentas opcionais de capturas e relatório
 scripts/testar.py             Teste real e coleta de evidências
 scripts/gerar_relatorio.py    Compilação do relatório LaTeX
 scripts/empacotar.py          ZIP sem .env, .git e arquivos temporários
-relatorio-overleaf/           Fonte LaTeX, figuras e apêndices
+relatorio-overleaf/           Fonte LaTeX e figuras
 docs/                        Instalação, PDF compilado e requisitos
 evidencias/                   Resultado preservado da validação em Linux
 entrega/                     ZIP final para envio
@@ -248,7 +248,7 @@ O tema foi escolhido entre as opções do enunciado, com autorização do integr
 1. Baixe `entrega/relatorio-overleaf.zip`.
 2. No Overleaf, escolha **New project → Existing project (.zip)** e importe o arquivo.
 3. Selecione **XeLaTeX** como compilador e **main.tex** como documento principal.
-4. Clique em **Recompile**. O projeto inclui as figuras e os códigos citados.
+4. Clique em **Recompile**. O projeto inclui as figuras e os arquivos de apoio.
 
 O ZIP coloca `main.tex` na raiz e não depende de caminhos do computador.
 O PDF entregue foi compilado a partir desse projeto LaTeX. A validação local

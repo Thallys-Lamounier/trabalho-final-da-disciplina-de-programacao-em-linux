@@ -14,8 +14,8 @@
 | Registrar o serviço funcionando | Capturas reais `01-antes.png`, `02-depois.png` e `03-mobile.png`. |
 | Comprovar comunicação entre serviços | PING e GET de dentro da API, DNS interno e leitura por redis-cli. |
 | Comprovar persistência depois da recriação | IDs diferentes dos dois containers, mesmo volume e mesmo valor consultado. |
-| Explicar dificuldades e soluções | Relatório LaTeX, seção 13. |
-| Indicar referências | README e relatório LaTeX, seção 15. |
+| Explicar dificuldades e soluções | Seção de dificuldades e soluções do relatório. |
+| Indicar referências | README e referências do relatório LaTeX. |
 | Fornecer Dockerfile e código-fonte | `Dockerfile`, `api/`, `requirements.txt`. |
 | Fornecer configuração sem credenciais reais | `.env.example`; `.env` excluído do Git e do ZIP. |
 | Entregar um único ZIP com PDF e arquivos | `entrega/trabalho-final-programacao-linux.zip`. |
@@ -31,9 +31,7 @@ correspondem à versão validada.
 
 ## Escopo da validação
 
-A execução real ocorreu em Linux no GitHub Actions. No computador Windows
-utilizado para preparar o projeto, Docker e WSL não estavam instalados.
-O roteiro para Ubuntu é fornecido para reprodução. A persistência foi
+A execução real ocorreu em Linux no GitHub Actions. O roteiro para Ubuntu é fornecido para reprodução. A persistência foi
 verificada com parada normal e recriação dos containers; não foi realizado
 teste de perda de disco, carga elevada ou recuperação de backup.
 
@@ -48,5 +46,5 @@ Entrega informada: 02/12/2026; valor: 30 pontos.
 O repositório foi tornado público. O relatório completo é editado em
 `relatorio-overleaf/main.tex`; o PDF é compilado desse arquivo.
 `entrega/relatorio-overleaf.zip` contém um projeto independente para importar
-no Overleaf usando XeLaTeX. A ampliação textual e os apêndices preservam
+no Overleaf usando XeLaTeX. O relatório resumido preserva
 as evidências históricas de 31/31 verificações da aplicação.

@@ -91,7 +91,7 @@ sudo usermod -aG docker "$USER"
 newgrp docker
 ```
 
-A validação deste trabalho ocorreu no Ubuntu do GitHub Actions, onde o Docker já estava instalado. Foram consultadas as versões e executado o container hello-world. O roteiro acima é a instrução de reprodução em uma instalação limpa, e não um registro de instalação manual no computador Windows utilizado para preparar os arquivos.
+Os testes foram executados no Ubuntu do GitHub Actions, com as versões registradas abaixo.
 
 ```text
 Docker version 28.0.4, build b8034c0
@@ -314,10 +314,6 @@ Foram aprovadas 31 verificações. A tabela transcreve os nomes e resultados do 
 Os testes de largura usam viewport de 390 pixels. O PNG 03-mobile.png complementa as duas capturas inseridas no relatório e está disponível na pasta de evidências.
 
 ## 9. Dificuldades e soluções
-
-### Ambiente local sem Docker e WSL
-
-Na preparação dos arquivos, o computador Windows não possuía Docker instalado nem uma distribuição Linux via WSL. A execução foi transferida para um runner Ubuntu 24.04 do GitHub Actions. O relatório identifica esse ambiente, e o workflow preserva os comandos e artefatos da execução. Isso permitiu verificar os serviços reais e registrar a origem dos resultados.
 
 ### Reprodução a partir do ZIP
 
